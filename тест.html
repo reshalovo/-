@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ШИФР БОСХА // ДОСЬЕ №0477</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#0D0D0D; --void:#070707; --background:#1A1A1A; --surface:#141414;
+  --secondary:#8B0000; --accent:#D91414; --ember:#FF3B2F;
+  --gold:#C9A227; --amber:#E0A82E; --xray:#7FD1A8; --xray-deep:#123024;
+  --steel:#7A8B99; --bone:#EDE6DA;
+  --text:#F0F0F0; --text-muted:#9C9C9C; --text-dim:#5A5A5A;
+  --line:rgba(139,0,0,.55); --nav-h:66px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--void);color:var(--text);
+  font-size:16px;line-height:1.62;letter-spacing:.015em;overflow-x:hidden;min-height:100vh;cursor:crosshair}
+body::before{content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px)}
+body::after{content:'';position:fixed;inset:0;z-index:9997;pointer-events:none;background:rgba(10,8,8,.035);animation:flick .2s steps(2) infinite}
+@keyframes flick{0%{opacity:.94}50%{opacity:1}100%{opacity:.97}}
+.noise{position:fixed;inset:-50%;z-index:9996;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain .55s steps(3) infinite}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-2%,1%)}66%{transform:translate(1%,-2%)}100%{transform:translate(0,0)}}
+.vignette{position:fixed;inset:0;z-index:9995;pointer-events:none;
+  background:radial-gradient(ellipse 120% 90% at 50% 45%,transparent 42%,rgba(0,0,0,.7) 100%)}
+.aura{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 45% at 12% 8%,rgba(139,0,0,.3),transparent 62%),
+  radial-gradient(55% 40% at 88% 22%,rgba(201,162,39,.1),transparent 60%),
+  radial-gradient(70% 50% at 50% 108%,rgba(18,48,36,.35),transparent 65%),
+  linear-gradient(170deg,#0b0606,#070707 45%,#0a0a0c);
+  animation:aura 22s ease-in-out infinite alternate}
+@keyframes aura{0%{filter:hue-rotate(0) saturate(1)}100%{filter:hue-rotate(-10deg) saturate(1.18)}}
+::selection{background:var(--accent);color:#0a0a0a}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:#0a0a0a;border-left:1px solid var(--line)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--secondary),#4a0000);border:1px solid rgba(217,20,20,.55)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--accent),var(--secondary))}
+*{scrollbar-width:thin;scrollbar-color:var(--secondary) #0a0a0a}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+img{display:block}
+.hidden{display:none!important}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;width:100%;min-height:var(--nav-h);z-index:1000;display:flex;align-items:center;
+  gap:1rem;padding:.6rem 1.4rem;background:rgba(9,7,7,.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);font-family:'IBM Plex Mono',monospace;flex-wrap:wrap}
+nav::after{content:'';position:absolute;left:0;bottom:-1px;height:1px;width:100%;
+  background:linear-gradient(90deg,transparent,var(--accent),var(--gold),transparent);opacity:.5}
+.brand{display:flex;flex-direction:column;line-height:1.15;flex-shrink:0}
+.brand b{font-size:.8rem;letter-spacing:3px;color:var(--bone)}
+.brand span{font-size:.53rem;letter-spacing:2.4px;color:var(--accent)}
+.nav-links{display:flex;gap:.3rem;margin-left:auto;flex-wrap:wrap}
+.nav-link{position:relative;color:var(--text-muted);text-decoration:none;font-size:.68rem;letter-spacing:2px;
+  text-transform:uppercase;padding:.42rem .7rem;border:1px solid transparent;transition:.25s;cursor:pointer;white-space:nowrap;background:none;font-family:inherit}
+.nav-link::before{content:'>';position:absolute;left:.1rem;opacity:0;color:var(--accent);transition:.25s}
+.nav-link:hover,.nav-link.active{color:var(--accent);border-color:rgba(217,20,20,.6);background:rgba(217,20,20,.1);padding-left:.95rem}
+.nav-link:hover::before,.nav-link.active::before{opacity:1}
+.nav-link.locked::after{content:' ⌷';color:var(--text-dim)}
+.sound-toggle{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:1.6px;background:var(--surface);
+  border:1px solid var(--line);color:var(--text-muted);padding:.45rem .7rem;cursor:pointer;transition:.25s;text-transform:uppercase;white-space:nowrap}
+.sound-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.sound-toggle.active{border-color:var(--xray);color:var(--xray);box-shadow:0 0 12px rgba(127,209,168,.22)}
+.progress-bar{position:fixed;top:0;left:0;height:2px;width:0;z-index:1002;
+  background:linear-gradient(90deg,var(--secondary),var(--accent),var(--gold));box-shadow:0 0 10px var(--accent)}
+
+/* PAGES */
+.page{display:none;padding-top:calc(var(--nav-h) + 8px);min-height:100vh;animation:pageIn .55s ease}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+section{padding:3.4rem 1.4rem;position:relative}
+.wrap{max-width:1180px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:2.4rem}
+.sec-head::before,.sec-head::after{content:'─────────────────────────────';display:block;color:var(--text-dim);
+  font-size:.65rem;letter-spacing:2px;opacity:.5;font-family:'IBM Plex Mono',monospace}
+.sec-head::before{margin-bottom:1.1rem}.sec-head::after{margin-top:.9rem}
+.sec-head h2{font-family:'IBM Plex Mono',monospace;font-size:clamp(1.3rem,3.6vw,2.2rem);font-weight:700;letter-spacing:5px;
+  text-transform:uppercase;display:inline-block;border:1px solid var(--line);padding:.7rem 1.5rem;
+  background:rgba(13,13,13,.85);box-shadow:inset 0 0 30px rgba(139,0,0,.18)}
+.sec-head h2::before{content:'// ';color:var(--accent)}
+.sec-head p{max-width:780px;margin:1.1rem auto 0;color:var(--text-muted);font-size:.86rem;
+  border:1px solid rgba(90,90,90,.5);padding:.7rem .9rem;background:rgba(20,20,20,.6)}
+
+/* HERO */
+.hero{min-height:calc(100vh - var(--nav-h));display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:2rem 1.4rem;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img,.hero-bg .art-fill{width:100%;height:100%;object-fit:cover;opacity:.5}
+.hero-bg::before{content:'';position:absolute;inset:0;z-index:1;
+  background:radial-gradient(circle at 20% 30%,rgba(139,0,0,.4),transparent 50%),
+  radial-gradient(circle at 80% 70%,rgba(217,20,20,.2),transparent 50%),
+  radial-gradient(circle at 60% 90%,rgba(201,162,39,.1),transparent 45%);animation:pulseBg 4s ease-in-out infinite}
+@keyframes pulseBg{0%,100%{opacity:.55}50%{opacity:.9}}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,13,13,.85),rgba(13,13,13,.5) 50%,rgba(13,13,13,.92));z-index:1}
+.hero-content{position:relative;z-index:2;max-width:900px}
+.hero-meta{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--accent);letter-spacing:4px;text-transform:uppercase;
+  margin-bottom:1.8rem;padding:.5rem 1rem;border:1px solid var(--accent);display:inline-block;background:rgba(217,20,20,.1)}
+.hero-meta::before{content:'[ '}.hero-meta::after{content:' ]'}
+.hero h1{font-family:'IBM Plex Mono',monospace;font-size:clamp(2rem,7vw,4.4rem);font-weight:700;letter-spacing:8px;
+  text-transform:uppercase;margin-bottom:1.4rem;text-shadow:0 0 22px rgba(217,20,20,.45);
+  border:1px solid var(--line);padding:1.2rem 1.8rem;background:rgba(13,13,13,.9)}
+.hero .subtitle{font-family:'IBM Plex Mono',monospace;font-size:clamp(.75rem,2vw,1rem);color:var(--accent);margin-bottom:1.8rem;
+  letter-spacing:3px;text-transform:uppercase;border-left:2px solid var(--accent);border-right:2px solid var(--accent);
+  padding:.7rem 1.3rem;display:inline-block;background:rgba(217,20,20,.05)}
+.hero .description{font-size:.93rem;color:var(--text-muted);margin:0 auto 2.6rem;max-width:660px;line-height:1.8;
+  border:1px solid rgba(90,90,90,.6);padding:1rem;background:rgba(26,26,26,.55);text-align:left}
+.hero .description::before{content:'> ';color:var(--accent)}
+.hero-buttons{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap}
+
+.btn{font-family:'IBM Plex Mono',monospace;font-size:.74rem;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;
+  padding:.9rem 2rem;border:1px solid var(--accent);background:var(--accent);color:#0b0b0b;cursor:pointer;transition:.25s}
+.btn::before{content:'[ '}.btn::after{content:' ]'}
+.btn:hover{background:transparent;color:var(--accent);box-shadow:0 0 24px rgba(217,20,20,.6)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#141005}
+.btn.gold:hover{background:transparent;color:var(--gold);box-shadow:0 0 24px rgba(201,162,39,.6)}
+.btn.ghost{background:transparent;color:var(--text);border-color:rgba(120,120,120,.6)}
+.btn.ghost::before{content:'> '}.btn.ghost::after{content:''}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* CARDS */
+.info-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.3rem;margin-top:2.4rem}
+.info-card{background:var(--background);border:1px solid var(--line);transition:.3s;cursor:pointer;overflow:hidden;position:relative;color:inherit;text-align:left;font-family:inherit}
+.info-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s;z-index:3}
+.info-card:hover::before{transform:scaleX(1)}
+.info-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 5px 25px rgba(139,0,0,.6),0 0 15px rgba(217,20,20,.3)}
+.info-card-image{width:100%;height:170px;background:var(--primary);overflow:hidden;border-bottom:1px solid var(--line)}
+.info-card-image img,.info-card-image .art-fill{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05)}
+.info-card-content{padding:1.3rem}
+.file-number{font-family:'IBM Plex Mono',monospace;font-size:.62rem;color:var(--accent);letter-spacing:2px;margin-bottom:.5rem;
+  text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.info-card h3{font-family:'IBM Plex Mono',monospace;font-size:1.05rem;font-weight:700;margin-bottom:.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--text)}
+.info-card p{color:var(--text-muted);line-height:1.7;margin-bottom:1.2rem;font-size:.83rem}
+.read-more{font-family:'IBM Plex Mono',monospace;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:2px;
+  font-size:.66rem;display:inline-block;border:1px solid var(--accent);padding:.3rem .8rem;transition:.3s}
+.read-more::before{content:'[ '}.read-more::after{content:' ]'}
+.info-card:hover .read-more{background:rgba(217,20,20,.2);text-shadow:0 0 10px rgba(217,20,20,.8)}
+
+/* GALLERY */
+.gallery-section{background:var(--background);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:2.4rem}
+.gallery-item{position:relative;aspect-ratio:1;background:var(--primary);border:1px solid var(--line);overflow:hidden;cursor:pointer;transition:.3s;padding:0;font-family:inherit}
+.gallery-item:hover{border-color:var(--accent);transform:scale(1.02);z-index:10;box-shadow:0 0 20px rgba(217,20,20,.5)}
+.gallery-item img,.gallery-item .art-fill{width:100%;height:100%;object-fit:cover;filter:saturate(.8) contrast(1.08)}
+.item-number{position:absolute;top:.5rem;left:.5rem;font-family:'IBM Plex Mono',monospace;font-size:.58rem;color:var(--accent);
+  letter-spacing:2px;z-index:2;border:1px solid var(--accent);padding:.2rem .5rem;background:rgba(13,13,13,.9)}
+.gallery-item .caption{position:absolute;bottom:0;left:0;right:0;background:rgba(13,13,13,.97);padding:.7rem;
+  font-family:'IBM Plex Mono',monospace;font-size:.62rem;border-top:1px solid var(--accent);transform:translateY(100%);
+  transition:transform .3s;letter-spacing:1px;text-transform:uppercase;z-index:2;color:var(--text);text-align:left}
+.gallery-item:hover .caption,.gallery-item:focus-visible .caption{transform:translateY(0)}
+
+/* CONTEXT */
+.context-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.3rem;margin-top:2.4rem}
+.context-item{background:var(--background);padding:1.3rem;border:1px solid var(--line);border-left:3px solid var(--accent);transition:.3s}
+.context-item:hover{border-color:var(--accent);transform:translateX(3px);box-shadow:-3px 0 20px rgba(217,20,20,.5)}
+.context-item img,.context-item .art-fill{width:100%;height:150px;object-fit:cover;margin-bottom:1rem;border:1px solid var(--line);filter:sepia(.25) saturate(.8) contrast(1.05)}
+.protocol-number{font-family:'IBM Plex Mono',monospace;font-size:.58rem;color:var(--accent);letter-spacing:2px;margin-bottom:.5rem;
+  text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.year{font-family:'IBM Plex Mono',monospace;display:inline-block;background:var(--secondary);color:var(--text);padding:.2rem .8rem;
+  font-size:.66rem;margin-bottom:.9rem;font-weight:600;letter-spacing:1px;border:1px solid var(--accent)}
+.context-item h4{font-family:'IBM Plex Mono',monospace;font-size:.92rem;font-weight:700;margin-bottom:.8rem;letter-spacing:1px;text-transform:uppercase}
+.context-item p{color:var(--text-muted);line-height:1.7;font-size:.82rem}
+.context-item.active-protocol{border-left-color:var(--gold);animation:pulseGold 2s infinite}
+.context-item.active-protocol .protocol-number{color:var(--gold);border-bottom-color:var(--gold)}
+.context-item.active-protocol .year{background:rgba(201,162,39,.15);border-color:var(--gold);color:var(--gold)}
+@keyframes pulseGold{0%,100%{box-shadow:0 0 0 0 rgba(201,162,39,.35)}50%{box-shadow:0 0 15px 0 rgba(201,162,39,.2)}}
+
+/* APOCRYPHA */
+.apoc{margin-top:2.4rem;padding:2rem 1.8rem;background:var(--background);border:1px solid var(--line);border-left:3px solid var(--secondary);position:relative}
+.apoc::before{content:'"';position:absolute;top:-1rem;left:1.4rem;font-size:5.5rem;color:var(--accent);opacity:.3;font-family:'IBM Plex Mono',monospace;line-height:1}
+.apoc .stamp{position:absolute;top:.8rem;right:.9rem;font-family:'IBM Plex Mono',monospace;font-size:.56rem;letter-spacing:1px;
+  color:var(--accent);opacity:.65;border:1px solid var(--accent);padding:.25rem .5rem;transform:rotate(3deg)}
+.apoc p{font-style:italic;font-size:1rem;line-height:1.85;max-width:920px;position:relative;z-index:1}
+.lnk{color:var(--accent);font-style:normal;font-weight:600;border-bottom:1px dotted var(--accent);cursor:pointer;position:relative}
+.lnk:hover{color:var(--bone);text-shadow:0 0 10px rgba(217,20,20,.8)}
+.lnk .tip{visibility:hidden;opacity:0;position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:#0a0a0a;
+  border:1px solid var(--accent);color:var(--accent);padding:.35rem .6rem;font-family:'IBM Plex Mono',monospace;font-size:.58rem;
+  font-style:normal;white-space:nowrap;z-index:20;transition:.25s;pointer-events:none}
+.lnk:hover .tip{visibility:visible;opacity:1;bottom:calc(100% + 6px)}
+.apoc .src{margin-top:1rem;font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:1.6px;color:var(--text-dim);text-transform:uppercase}
+.apoc .code{font-family:'IBM Plex Mono',monospace;font-size:.62rem;color:var(--text-dim);margin-top:.4rem;letter-spacing:1px}
+
+/* ============ PAINTING / TRIPTYCH ============ */
+.terminal{border:1px solid var(--line);background:var(--surface);box-shadow:0 24px 70px rgba(0,0,0,.7),inset 0 0 60px rgba(139,0,0,.07)}
+.controls{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.85rem 1.1rem;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#181313,#121010);font-family:'IBM Plex Mono',monospace;font-size:.7rem;transition:.45s}
+.controls.xray{background:linear-gradient(180deg,#0f1c17,#0b1410);border-bottom-color:rgba(127,209,168,.5)}
+.controls.crit{background:linear-gradient(180deg,#2a0d0d,#170808);border-bottom-color:var(--accent)}
+.ctl-status{color:var(--accent);letter-spacing:2px;text-transform:uppercase}
+.ctl-status::before{content:'[ '}.ctl-status::after{content:' ]'}
+.controls.xray .ctl-status{color:var(--xray)}
+.ctl-group{display:flex;align-items:center;gap:.7rem;margin-left:auto;flex-wrap:wrap}
+.side-switch{display:flex;border:1px solid var(--line);background:#0e0c0c;transition:.3s}
+.side-switch.disabled{opacity:.35;pointer-events:none}
+.side-btn{font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:1.8px;text-transform:uppercase;padding:.5rem .9rem;
+  background:transparent;border:0;color:var(--text-muted);cursor:pointer;transition:.25s;font-weight:600}
+.side-btn+.side-btn{border-left:1px solid var(--line)}
+.side-btn.active{background:var(--accent);color:#0b0b0b}
+.side-btn:hover:not(.active){background:rgba(139,0,0,.32);color:var(--bone)}
+.toggle-wrap{display:flex;align-items:center;gap:.55rem;letter-spacing:1.8px;text-transform:uppercase;color:var(--text-muted)}
+.toggle-wrap .lbl-on{color:var(--text-dim);transition:.3s}
+.toggle-wrap.active .lbl-on{color:var(--xray);text-shadow:0 0 8px rgba(127,209,168,.6)}
+.toggle-wrap.active .lbl-off{color:var(--text-dim)}
+.switch{position:relative;width:48px;height:23px;background:#0a0a0a;border:1px solid var(--line);cursor:pointer;transition:.3s;flex-shrink:0}
+.switch::after{content:'';position:absolute;top:2px;left:2px;width:17px;height:17px;background:var(--bone);transition:transform .3s}
+.switch.on{background:var(--xray-deep);border-color:var(--xray);box-shadow:0 0 14px rgba(127,209,168,.45)}
+.switch.on::after{transform:translateX(25px);background:var(--xray)}
+.counter{color:var(--text-muted);letter-spacing:1.8px;white-space:nowrap}
+.counter b{color:var(--gold);font-weight:700}
+.mini-btn{font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;background:transparent;
+  border:1px solid rgba(90,90,90,.6);color:var(--text-dim);padding:.42rem .6rem;cursor:pointer;transition:.25s}
+.mini-btn:hover{border-color:var(--amber);color:var(--amber)}
+
+.canvas{position:relative;width:100%;aspect-ratio:16/10;background:#050505;overflow:hidden}
+.tri-side{position:absolute;inset:0;display:flex;opacity:0;pointer-events:none;transition:opacity .55s ease}
+.tri-side.on{opacity:1}
+.tri-panel{position:relative;background:#080606;display:flex;align-items:center;justify-content:center;
+  border-right:1px solid rgba(139,0,0,.5);overflow:hidden;flex:1}
+.tri-panel:last-child{border-right:0}
+.tri-panel.wide{flex:1.6}
+.tri-panel img,.tri-panel .art-fill{width:100%;height:100%;object-fit:contain}
+.tri-panel::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 22%,transparent 72%,rgba(0,0,0,.55))}
+.tri-tag{position:absolute;left:.45rem;bottom:.45rem;z-index:3;pointer-events:none;font-family:'IBM Plex Mono',monospace;
+  font-size:.53rem;letter-spacing:1.3px;text-transform:uppercase;color:var(--text-muted);background:rgba(8,8,8,.88);
+  border:1px solid rgba(90,90,90,.6);padding:.16rem .45rem}
+.hinge{position:absolute;top:0;bottom:0;width:6px;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(201,162,39,.14),rgba(0,0,0,.75))}
+.hinge.l{left:0}.hinge.r{right:0}
+
+.xray-layer{position:absolute;inset:0;display:flex;opacity:0;pointer-events:none;transition:opacity .55s ease;z-index:6;
+  background:radial-gradient(120% 100% at 50% 50%,#0b1a14,#030806 75%)}
+.xray-layer.on{opacity:1}
+.xray-side{flex:1;position:relative;border-right:1px solid rgba(127,209,168,.22);overflow:hidden;
+  background:repeating-linear-gradient(0deg,rgba(127,209,168,.05) 0 2px,transparent 2px 5px),#050b08}
+.xray-side:last-child{border-right:0}
+.xray-side span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);
+  font-family:'IBM Plex Mono',monospace;font-size:.53rem;letter-spacing:3px;color:rgba(127,209,168,.45);white-space:nowrap}
+.xray-mid{flex:1.6;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.xray-mid img,.xray-mid .art-fill{width:100%;height:100%;object-fit:contain;
+  filter:grayscale(1) invert(.92) sepia(.55) hue-rotate(85deg) saturate(2.4) contrast(1.25) brightness(.92)}
+.xray-mid::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(127,209,168,.07) 0 1px,transparent 1px 4px);mix-blend-mode:screen}
+.sweep{position:absolute;left:0;right:0;height:120px;z-index:7;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,transparent,rgba(127,209,168,.16),rgba(127,209,168,.35),transparent);
+  border-top:1px solid rgba(127,209,168,.5);border-bottom:1px solid rgba(127,209,168,.5)}
+.canvas.xr .sweep{opacity:1;animation:sweep 4.2s linear infinite}
+@keyframes sweep{0%{top:-130px}100%{top:100%}}
+
+.xray-hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9;pointer-events:none;text-align:center;
+  font-family:'IBM Plex Mono',monospace;padding:1rem 1.6rem;background:rgba(6,6,6,.9);border:1px dashed rgba(120,120,120,.7);transition:opacity .45s}
+.xray-hint b{display:block;font-size:.8rem;letter-spacing:3px;color:var(--bone);margin-bottom:.4rem}
+.xray-hint span{font-size:.66rem;letter-spacing:1.4px;color:var(--text-muted)}
+.xray-hint em{display:block;margin-top:.5rem;font-size:.58rem;color:var(--gold);font-style:normal;letter-spacing:2px}
+.canvas.xr .xray-hint{opacity:0}
+
+.threads{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;transition:opacity .5s}
+.canvas.xr .threads{opacity:1}
+.threads line{stroke:var(--accent);stroke-width:1;stroke-dasharray:4 5;opacity:.65;animation:flow 2.2s linear infinite}
+.threads line.gold{stroke:var(--gold);opacity:.85}
+@keyframes flow{to{stroke-dashoffset:-18}}
+
+.lens{position:absolute;width:132px;height:132px;border-radius:50%;z-index:11;pointer-events:none;opacity:0;
+  border:1px solid rgba(127,209,168,.85);transition:opacity .25s;
+  background:radial-gradient(circle,rgba(127,209,168,.16),rgba(127,209,168,.04) 60%,transparent 72%);
+  box-shadow:0 0 26px rgba(127,209,168,.35),inset 0 0 26px rgba(127,209,168,.22)}
+.lens::before,.lens::after{content:'';position:absolute;background:rgba(127,209,168,.55)}
+.lens::before{left:50%;top:14%;bottom:14%;width:1px}
+.lens::after{top:50%;left:14%;right:14%;height:1px}
+.canvas.xr .lens.live{opacity:1}
+
+.clue-point{position:absolute;width:30px;height:30px;border-radius:50%;z-index:10;display:flex;align-items:center;justify-content:center;
+  font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:700;background:var(--accent);color:#0b0b0b;
+  border:2px solid var(--bone);cursor:pointer;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.7);
+  transition:opacity .5s ease,transform .3s ease,background .3s,color .3s;
+  box-shadow:0 0 14px rgba(217,20,20,.85);animation:beat 2s infinite}
+.canvas.xr .clue-point{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+@keyframes beat{0%,100%{box-shadow:0 0 0 0 rgba(217,20,20,.6),0 0 14px rgba(217,20,20,.85)}
+  50%{box-shadow:0 0 0 13px rgba(217,20,20,0),0 0 20px rgba(217,20,20,1)}}
+.clue-point:hover{background:var(--bone);color:var(--accent);transform:translate(-50%,-50%) scale(1.28)}
+.clue-point.viewed{background:var(--secondary);color:var(--bone);border-color:rgba(150,150,150,.7);animation:none;box-shadow:none}
+.clue-point.viewed::after{content:'✓';position:absolute;right:-4px;top:-6px;font-size:.6rem;color:var(--xray)}
+.clue-point.locked{background:#3a3a3a;color:#7a7a7a;border-color:#555;animation:none;box-shadow:none;cursor:not-allowed}
+.canvas.xr .clue-point.locked{opacity:.55}
+.clue-point.locked:hover{transform:translate(-50%,-50%) scale(1);background:#3a3a3a;color:#7a7a7a}
+.clue-point.final{background:var(--gold);color:#141005;border-color:var(--bone);animation:beatGold 1.5s infinite}
+@keyframes beatGold{0%,100%{box-shadow:0 0 0 0 rgba(201,162,39,.65),0 0 20px rgba(201,162,39,.9)}
+  50%{box-shadow:0 0 0 17px rgba(201,162,39,0),0 0 30px rgba(201,162,39,1)}}
+.clue-point.final:hover{background:var(--bone);color:#8a6f12}
+
+.readout{display:flex;gap:1.2rem;flex-wrap:wrap;padding:.6rem 1.1rem;border-top:1px solid var(--line);background:#0b0a0a;
+  font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:1.6px;color:var(--text-dim);text-transform:uppercase}
+.readout b{color:var(--steel);font-weight:500}
+.readout .xr-v{color:var(--xray)}
+
+.statusbar{margin-top:1.3rem;padding:1rem 1.2rem;border:1px dashed var(--line);background:rgba(12,10,10,.7);
+  font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.6px;color:var(--text-muted);text-align:center;transition:.45s}
+.statusbar b{color:var(--accent);letter-spacing:2px}
+.statusbar.warn{border-color:var(--accent);background:rgba(217,20,20,.09);animation:warn 2.2s infinite}
+@keyframes warn{0%,100%{box-shadow:0 0 0 0 rgba(217,20,20,.35)}50%{box-shadow:0 0 22px 0 rgba(217,20,20,.25)}}
+.statusbar.done{border-color:var(--gold);background:rgba(201,162,39,.07)}
+.statusbar.done b{color:var(--gold)}
+
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.75rem;margin-top:1.3rem}
+.leg{background:var(--background);border:1px solid var(--line);border-left:3px solid var(--accent);padding:.75rem .9rem;
+  cursor:pointer;transition:.25s;font-family:'IBM Plex Mono',monospace;text-align:left}
+.leg:hover{border-color:var(--accent);transform:translateX(4px);box-shadow:-4px 0 16px rgba(217,20,20,.25)}
+.leg .n{font-size:.58rem;letter-spacing:2px;color:var(--accent);margin-bottom:.22rem}
+.leg .t{font-size:.76rem;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--text)}
+.leg.viewed{border-left-color:#4a4a4a;opacity:.72}
+.leg.viewed .n::after{content:' ✓';color:var(--xray)}
+.leg.locked{opacity:.42;cursor:not-allowed;border-left-color:#4a4a4a}
+.leg.final{border:1px solid var(--gold);border-left:3px solid var(--gold);opacity:1}
+.leg.final .n,.leg.final .t{color:var(--gold)}
+
+/* GATES */
+.gate{border:1px dashed rgba(120,120,120,.55);background:rgba(12,12,12,.75);padding:2.6rem 1.6rem;text-align:center;font-family:'IBM Plex Mono',monospace}
+.gate .ico{font-size:2rem;color:var(--text-dim);display:block;margin-bottom:.7rem}
+.gate b{display:block;color:var(--amber);letter-spacing:3px;font-size:.85rem;margin-bottom:.6rem}
+.gate span{color:var(--text-muted);font-size:.76rem;letter-spacing:1px}
+
+/* DOSSIER */
+.dossier{display:grid;grid-template-columns:minmax(230px,330px) 1fr;gap:2rem;border:1px solid var(--line);background:var(--surface);padding:1.6rem}
+.dos-img{position:relative;border:1px solid var(--line);background:#080606;aspect-ratio:3/4;overflow:hidden;transition:filter .5s}
+.dos-img img,.dos-img .art-fill{width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(.9)}
+.dos-img.inquisitor img,.dos-img.inquisitor .art-fill{filter:contrast(1.2) saturate(1.4) hue-rotate(-18deg) brightness(.85)}
+.dos-img .tri-tag{left:.5rem;top:.5rem;bottom:auto;color:var(--accent);border-color:var(--accent)}
+.dos-body h3{font-family:'IBM Plex Mono',monospace;font-size:1.1rem;letter-spacing:2.5px;text-transform:uppercase;
+  padding-bottom:.7rem;border-bottom:1px solid var(--line);margin-bottom:1rem}
+.dos-body h3::before{content:'>> ';color:var(--accent)}
+.dos-meta{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.chip{font-family:'IBM Plex Mono',monospace;font-size:.56rem;letter-spacing:1.4px;text-transform:uppercase;
+  border:1px solid var(--line);color:var(--text-muted);padding:.22rem .5rem;background:#0e0c0c}
+.chip.red{border-color:var(--accent);color:var(--accent)}
+.chip.gold{border-color:var(--gold);color:var(--gold)}
+.dos-body p{color:#cfcfcf;font-size:.89rem;margin-bottom:.85rem}
+.dos-body strong{color:var(--bone)}
+.dos-body h4{font-family:'IBM Plex Mono',monospace;font-size:.8rem;letter-spacing:1.8px;text-transform:uppercase;color:var(--accent);margin:1.3rem 0 .6rem}
+.dos-body h4::before{content:'> '}
+.protos{display:grid;gap:.6rem;margin:1.1rem 0}
+.proto{border:1px solid var(--line);border-left:3px solid var(--secondary);background:#100e0e;padding:.8rem .95rem}
+.proto b{display:block;font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:1.8px;color:var(--accent);margin-bottom:.35rem;text-transform:uppercase}
+.proto span{font-size:.83rem;color:var(--text-muted)}
+.proto.b{border-left-color:var(--gold)}.proto.b b{color:var(--gold)}
+.proto.c{border-left-color:var(--steel)}.proto.c b{color:var(--steel)}
+.perception{display:flex;border:1px solid var(--line);margin:1rem 0 .8rem}
+.perception button{flex:1;font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:1.6px;text-transform:uppercase;
+  padding:.6rem .5rem;background:transparent;border:0;color:var(--text-muted);cursor:pointer;transition:.25s;font-weight:600}
+.perception button+button{border-left:1px solid var(--line)}
+.perception button.active{background:var(--accent);color:#0b0b0b}
+.fixation{border:1px solid var(--line);background:#0e0c0c;padding:.9rem 1rem;font-family:'IBM Plex Mono',monospace;
+  font-size:.8rem;line-height:1.75;color:var(--text-muted);min-height:88px;transition:.3s}
+.fixation b{color:var(--accent);letter-spacing:2px;font-size:.62rem;display:block;margin-bottom:.4rem}
+.fixation.hot{border-color:var(--accent);background:rgba(217,20,20,.07);color:#e8c9c9}
+.reveal-btn{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:2px;text-transform:uppercase;background:transparent;
+  border:1px dashed var(--gold);color:var(--gold);padding:.7rem 1.1rem;cursor:pointer;transition:.25s;width:100%;margin-top:1rem}
+.reveal-btn:hover{background:rgba(201,162,39,.12);box-shadow:0 0 18px rgba(201,162,39,.2)}
+.transcript{margin-top:.9rem;border:1px solid var(--gold);background:rgba(201,162,39,.06);padding:1rem 1.1rem;
+  font-family:'IBM Plex Mono',monospace;font-size:.8rem;line-height:1.8;color:#e6dcc2;font-style:italic;animation:fadeUp .5s ease}
+.transcript .hd{display:block;font-style:normal;font-size:.56rem;letter-spacing:2px;color:var(--gold);margin-bottom:.6rem}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.dos-next{margin-top:1.4rem;text-align:center;padding-top:1.2rem;border-top:1px dashed var(--line)}
+
+/* VERSIONS */
+.versions-tabs{display:flex;border:1px solid var(--line);margin-bottom:1.6rem;flex-wrap:wrap}
+.version-tab{flex:1;min-width:150px;font-family:'IBM Plex Mono',monospace;font-size:.7rem;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;padding:1rem .8rem;background:var(--background);border:0;border-right:1px solid var(--line);
+  color:var(--text-muted);cursor:pointer;transition:.25s}
+.version-tab:last-child{border-right:0}
+.version-tab:hover:not(.locked){color:var(--bone);background:rgba(139,0,0,.25)}
+.version-tab.active{background:var(--accent);color:#0b0b0b;box-shadow:0 0 20px rgba(217,20,20,.4)}
+.version-tab.locked{opacity:.4;cursor:not-allowed}
+.version-tab.secret{border:1px dashed var(--gold);color:var(--gold)}
+.version-tab.secret.unlocked{border:1px solid var(--gold);opacity:1;cursor:pointer}
+.version-tab.secret.active{background:var(--gold);color:#141005;box-shadow:0 0 20px rgba(201,162,39,.4)}
+.version-content{display:none;animation:fadeUp .45s ease}
+.version-content.active{display:block}
+.version-card{background:var(--background);border:1px solid var(--line);padding:2rem 1.8rem;position:relative}
+.version-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--accent)}
+.version-card.secret::before{background:var(--gold)}
+.version-number{font-family:'IBM Plex Mono',monospace;font-size:.62rem;color:var(--accent);letter-spacing:3px;margin-bottom:.9rem;text-transform:uppercase}
+.version-card.secret .version-number{color:var(--gold)}
+.version-card h3{font-family:'IBM Plex Mono',monospace;font-size:clamp(1.2rem,3vw,1.8rem);font-weight:700;letter-spacing:4px;text-transform:uppercase;margin-bottom:1.2rem}
+.version-card h3::before{content:'// ';color:var(--accent)}
+.version-card.secret h3::before{color:var(--gold)}
+.version-card p{color:var(--text-muted);line-height:1.8;margin-bottom:.9rem;font-size:.9rem}
+.evidence-list{margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1.2rem}
+.evidence-list h4{font-family:'IBM Plex Mono',monospace;font-size:.76rem;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:.8rem}
+.evidence-list h4::before{content:'> ДОКАЗАТЕЛЬСТВА: '}
+.version-card.secret .evidence-list h4{color:var(--gold)}
+.evidence-list ul{list-style:none}
+.evidence-list li{font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--text);padding:.55rem 0 .55rem 1.4rem;
+  border-bottom:1px dashed rgba(90,90,90,.5);position:relative}
+.evidence-list li::before{content:'>';position:absolute;left:0;color:var(--accent)}
+.version-card.secret .evidence-list li::before{color:var(--gold)}
+.evidence-list li:last-child{border-bottom:0}
+.version-progress{margin-top:1.6rem;padding:1rem 1.2rem;border:1px dashed var(--line);background:rgba(12,10,10,.7);
+  font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--text-muted);text-align:center;transition:.4s}
+.version-progress b{color:var(--accent)}
+.version-progress.done{border-color:var(--gold);background:rgba(201,162,39,.06)}
+.version-progress.done b{color:var(--gold)}
+.version-nav{margin-top:1.4rem;text-align:center;padding:1.6rem;border:1px dashed var(--gold);background:rgba(201,162,39,.05)}
+.version-nav p{font-family:'IBM Plex Mono',monospace;color:var(--gold);font-size:.8rem;margin-bottom:1.1rem;letter-spacing:1px}
+
+/* VERDICT */
+.verdict{border:1px solid var(--accent);background:rgba(12,9,9,.85);padding:2.2rem 1.8rem;position:relative;box-shadow:0 0 50px rgba(139,0,0,.25)}
+.verdict::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;
+  background:linear-gradient(90deg,var(--secondary),var(--accent),var(--gold));box-shadow:0 0 18px var(--accent)}
+.verdict::after{content:'[ ЗАКЛЮЧЕНИЕ ]';position:absolute;top:-.7rem;left:1.6rem;background:var(--void);padding:0 .8rem;
+  font-family:'IBM Plex Mono',monospace;font-size:.6rem;color:var(--accent);letter-spacing:3px}
+.verdict h3{font-family:'IBM Plex Mono',monospace;font-size:1.3rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);
+  margin-bottom:1.1rem;text-shadow:0 0 14px rgba(217,20,20,.45)}
+.verdict p{color:#d6d6d6;font-size:.92rem;margin-bottom:.9rem}
+.latin{font-family:'IBM Plex Mono',monospace;font-style:italic;color:var(--gold);text-align:center;
+  font-size:clamp(.95rem,2.4vw,1.2rem);line-height:1.7;margin:1.6rem 0;padding:1.4rem 1rem;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;transition:.3s}
+.latin:hover{text-shadow:0 0 16px rgba(201,162,39,.55)}
+.latin.glitch{animation:gl .32s steps(2)}
+@keyframes gl{0%,100%{transform:translate(0)}25%{transform:translate(-2px,1px);color:var(--accent)}
+  50%{transform:translate(2px,-1px);color:var(--bone)}75%{transform:translate(-1px,-1px);color:var(--ember)}}
+.latin .src{display:block;font-style:normal;font-size:.66rem;letter-spacing:2px;color:var(--accent);margin-top:.7rem}
+.v-title{font-family:'IBM Plex Mono',monospace;color:var(--accent);letter-spacing:2px;text-transform:uppercase;
+  font-size:.8rem;margin:1.6rem 0 .9rem;text-align:center}
+.v-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem}
+.v-btn{font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  padding:1rem .6rem;background:var(--background);border:1px solid var(--line);color:var(--text);cursor:pointer;transition:.25s;position:relative}
+.v-btn:hover{border-color:var(--accent);background:rgba(217,20,20,.12);transform:translateY(-2px);box-shadow:0 6px 18px rgba(217,20,20,.25)}
+.v-btn.selected{background:var(--accent);color:#0b0b0b;border-color:var(--accent);box-shadow:0 0 24px rgba(217,20,20,.55)}
+.v-btn.selected::after{content:'✓';position:absolute;top:.3rem;right:.45rem;font-size:.8rem}
+.flag{margin-top:1.4rem;border:2px solid var(--gold);background:rgba(201,162,39,.09);padding:1.3rem;text-align:center;animation:fadeUp .55s ease}
+.flag .ico{font-size:1.8rem;color:var(--gold);display:block;margin-bottom:.3rem}
+.flag b{display:block;font-family:'IBM Plex Mono',monospace;font-size:.9rem;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase}
+.flag span{display:block;font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:2px;color:var(--text-muted);margin-top:.45rem}
+.final-line{margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--line);text-align:center;
+  font-family:'IBM Plex Mono',monospace;font-size:.88rem;letter-spacing:1.4px;color:var(--accent);text-transform:uppercase}
+.final-line::before{content:'>> '}
+
+/* SOURCES */
+.sources-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+.source-card{background:var(--background);border:1px solid var(--line);padding:1.3rem;transition:.3s}
+.source-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 5px 20px rgba(139,0,0,.4)}
+.source-card.personal{border-color:var(--gold);border-left:3px solid var(--gold)}
+.source-type{font-family:'IBM Plex Mono',monospace;font-size:.58rem;color:var(--accent);letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:.7rem;border-bottom:1px solid var(--line);padding-bottom:.45rem}
+.source-card.personal .source-type{color:var(--gold);border-bottom-color:var(--gold)}
+.source-card h4{font-family:'IBM Plex Mono',monospace;font-size:.92rem;font-weight:600;margin-bottom:.6rem;letter-spacing:1px}
+.source-author{color:var(--text-muted);font-size:.82rem;margin-bottom:.4rem}
+.source-year{font-family:'IBM Plex Mono',monospace;color:var(--accent);font-size:.7rem;letter-spacing:1px;line-height:1.7}
+.source-card.personal .source-year{color:var(--text-muted)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);background:#0a0909;padding:2.6rem 1.4rem 1.6rem;margin-top:2rem;font-family:'IBM Plex Mono',monospace}
+.footer-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2rem}
+.footer-logo{font-size:1rem;font-weight:700;color:var(--accent);letter-spacing:4px;border:1px solid var(--accent);
+  padding:.4rem .8rem;display:inline-block;margin-bottom:.9rem;text-shadow:0 0 10px rgba(217,20,20,.6)}
+.footer-grid h4{font-size:.72rem;color:var(--accent);letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:.4rem;margin-bottom:.9rem}
+.footer-grid h4::before{content:'// '}
+.footer-grid p,.footer-grid a{color:var(--text-muted);font-size:.76rem;line-height:1.8;text-decoration:none}
+.footer-grid a{cursor:pointer;display:block;transition:.25s}
+.footer-grid a:hover{color:var(--accent);text-shadow:0 0 10px rgba(217,20,20,.8)}
+.footer-bottom{max-width:1180px;margin:2rem auto 0;padding-top:1.2rem;border-top:1px solid var(--line);text-align:center}
+.sys{font-size:.64rem;letter-spacing:2px;color:var(--text-dim);text-transform:uppercase;transition:.4s}
+.sys.gold{color:var(--gold)}
+.cr{font-size:.56rem;letter-spacing:1.6px;color:#3d3d3d;margin-top:.6rem}
+.up{position:fixed;right:14px;bottom:14px;width:42px;height:42px;background:#0b0b0b;border:1px solid var(--accent);color:var(--accent);
+  font-family:'IBM Plex Mono',monospace;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:900}
+.up.on{opacity:1;pointer-events:auto}
+.up:hover{background:var(--accent);color:#0b0b0b}
+
+/* MODALS */
+.modal{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:1.4rem;background:rgba(0,0,0,.95);overflow-y:auto}
+.modal.on{display:flex;animation:fade .28s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.m-box{position:relative;width:100%;max-width:720px;max-height:88vh;overflow-y:auto;background:var(--background);
+  border:1px solid var(--line);padding:2.2rem 2rem;animation:up .3s ease;box-shadow:0 30px 80px rgba(0,0,0,.8)}
+.m-box::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.m-close{position:absolute;top:.8rem;right:.8rem;width:36px;height:36px;background:transparent;border:1px solid var(--line);
+  color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:1rem;cursor:pointer;transition:.25s;z-index:5}
+.m-close:hover{background:var(--accent);color:#0b0b0b;border-color:var(--accent)}
+.m-box h3{font-family:'IBM Plex Mono',monospace;font-size:1.1rem;letter-spacing:2.2px;text-transform:uppercase;
+  padding-bottom:.8rem;border-bottom:1px solid var(--line);margin-bottom:1rem;padding-right:2.6rem}
+.m-box h3::before{content:'>> ';color:var(--accent)}
+.m-box h4{font-family:'IBM Plex Mono',monospace;font-size:.8rem;letter-spacing:1.8px;text-transform:uppercase;color:var(--accent);margin:1.3rem 0 .55rem}
+.m-box h4::before{content:'> '}
+.m-box p{font-size:.87rem;color:#d8d8d8;margin-bottom:.75rem}
+.m-status{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:1.8px;text-transform:uppercase;
+  border:1px solid var(--gold);color:var(--gold);background:rgba(201,162,39,.09);padding:.45rem .6rem;margin-bottom:1rem}
+.m-status.crit{border-color:var(--accent);color:var(--accent);background:rgba(217,20,20,.1)}
+.note{font-family:'IBM Plex Mono',monospace;font-style:italic;font-size:.78rem;color:var(--text-muted);
+  border-left:2px solid var(--accent);background:rgba(10,10,10,.6);padding:.85rem 1rem;margin:1.1rem 0}
+.note::before{content:'ЗАМЕТКА АРХИВАРИУСА: ';font-style:normal;font-weight:600;color:var(--accent)}
+.m-actions{text-align:center;margin-top:1.4rem}
+.m-image{width:100%;height:300px;background:#080606;border:1px solid var(--line);margin-bottom:1.4rem;overflow:hidden;position:relative}
+.m-image img,.m-image .art-fill{width:100%;height:100%;object-fit:cover}
+.alchemy-stages{background:rgba(10,10,10,.6);border:1px solid var(--gold);padding:1.2rem;margin:1.2rem 0}
+.alchemy-stages h4{color:var(--gold);margin-top:0}
+.alchemy-stages ol{margin-left:1.4rem;color:#d8d8d8;font-size:.85rem}
+.alchemy-stages li{margin-bottom:.4rem;line-height:1.6}
+.alchemy-stages .stage-name{color:var(--gold);font-weight:600}
+.alchemy-stages .g{color:var(--gold);font-weight:600}
+.modal.alert{z-index:3000}
+.alert .m-box{max-width:560px;border:2px solid var(--accent);background:#0b0808;animation:up .3s ease,pulseA 2.2s infinite}
+@keyframes pulseA{0%,100%{box-shadow:0 0 40px rgba(217,20,20,.4)}50%{box-shadow:0 0 70px rgba(217,20,20,.7)}}
+.alert .m-box::before{display:none}
+.alert .hd{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:3px;color:var(--accent);
+  padding-bottom:.8rem;border-bottom:1px solid var(--accent);margin-bottom:1.1rem}
+.alert .warn{border-left:2px solid var(--accent);padding-left:.9rem;color:var(--ember);font-weight:600;font-size:.84rem}
+.toast{position:fixed;top:calc(var(--nav-h) + 14px);right:14px;z-index:3100;max-width:min(360px,86vw);
+  background:rgba(12,10,10,.97);border:1px solid var(--accent);color:var(--accent);font-family:'IBM Plex Mono',monospace;
+  font-size:.64rem;letter-spacing:1.4px;line-height:1.6;padding:.8rem 1rem;box-shadow:0 0 24px rgba(217,20,20,.4);animation:slideIn .3s ease}
+.toast.gold{border-color:var(--gold);color:var(--gold);box-shadow:0 0 24px rgba(201,162,39,.35)}
+.toast.xr{border-color:var(--xray);color:var(--xray);box-shadow:0 0 24px rgba(127,209,168,.3)}
+@keyframes slideIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.art-fill{display:flex;align-items:center;justify-content:center;background:#0a0a0a}
+.art-fill svg{width:100%;height:100%;display:block}
+
+@media (max-width:860px){
+  .dossier{grid-template-columns:1fr}
+  .dos-img{max-width:320px;margin:0 auto}
+  .canvas{aspect-ratio:4/3}
+  .nav-link{font-size:.6rem;padding:.35rem .5rem;letter-spacing:1.4px}
+}
+@media (max-width:620px){
+  :root{--nav-h:104px}
+  nav{padding:.55rem .8rem;gap:.5rem}
+  .nav-links{margin-left:0;width:100%;order:3}
+  .sound-toggle{margin-left:auto}
+  section{padding:2.4rem .8rem}
+  .controls{gap:.6rem;padding:.7rem .8rem}
+  .ctl-group{margin-left:0;width:100%;justify-content:space-between}
+  .side-btn{padding:.45rem .6rem;font-size:.56rem;letter-spacing:1.2px}
+  .clue-point{width:26px;height:26px;font-size:.62rem}
+  .lens{width:104px;height:104px}
+  .m-box{padding:1.6rem 1.1rem}
+  .tri-tag{font-size:.45rem}
+  .apoc{padding:1.4rem 1rem}
+  .apoc .stamp{position:static;display:inline-block;margin-bottom:.7rem;transform:none}
+  .m-image{height:230px}
+  .v-grid{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="aura"></div>
+<div class="noise"></div>
+<div class="vignette"></div>
+<div class="progress-bar" id="progressBar"></div>
+
+<nav>
+  <div class="brand"><b>ШИФР БОСХА</b><span>АРХИВ №0477 // ДОСЬЕ</span></div>
+  <div class="nav-links">
+    <button class="nav-link active" data-page="home">Главная</button>
+    <button class="nav-link" data-page="painting">Картина</button>
+    <button class="nav-link locked" data-page="dossier" id="navDossier">Досье</button>
+    <button class="nav-link" data-page="versions">Версии</button>
+    <button class="nav-link" data-page="verdict">Вердикт</button>
+    <button class="nav-link" data-page="sources">Источники</button>
+  </div>
+  <button class="sound-toggle active" id="soundBtn" aria-pressed="true">[ ЗВУК: ВКЛ ]</button>
+</nav>
+
+<!-- ================= HOME ================= -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="images/aa.jpg" alt="Сад земных наслаждений — Ад, правая панель" data-alt="images/фон.jpg" data-art="hell">
+    </div>
+    <div class="hero-content">
+      <div class="hero-meta">Секретно // уровень доступа: архив №0477</div>
+      <h1>ШИФР БОСХА</h1>
+      <p class="subtitle">Поклонение волхвов: облик Антихриста</p>
+      <p class="description">Интерактивное расследование картины, которая хранит тайну уже более 500 лет. За внешней святостью скрывается ад. Апокалипсис уже наступил — мы просто не заметили.</p>
+      <div class="hero-buttons">
+        <button class="btn" id="startBtn">Начать расследование</button>
+        <button class="btn ghost" data-modal="intro">Справка о проекте</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Досье</h2>
+        <p>Файлы, необходимые для понимания контекста. Изучите перед началом расследования.</p>
+      </div>
+      <div class="info-cards">
+        <button class="info-card reveal" data-modal="author">
+          <div class="info-card-image"><img src="images/босх.jpg" alt="Иероним Босх" data-alt="images/босх.png" data-art="bosch"></div>
+          <div class="info-card-content">
+            <div class="file-number">Файл №01 // Автор</div>
+            <h3>Иероним Босх</h3>
+            <p>Загадочный художник эпохи Северного Возрождения. Член братства Богоматери, посвящённый в алхимические тайны. Верил, что только философский камень может спасти человечество.</p>
+            <span class="read-more">Открыть досье</span>
+          </div>
+        </button>
+        <button class="info-card reveal" data-modal="painting">
+          <div class="info-card-image"><img src="images/картина.jpg" alt="Поклонение волхвов" data-alt="images/картина.png|images/центр.jpg" data-art="adoration"></div>
+          <div class="info-card-content">
+            <div class="file-number">Файл №02 // Объект</div>
+            <h3>Поклонение волхвов</h3>
+            <p>Одна из ранних работ Босха. Традиционный библейский сюжет, наполненный тревожными деталями и мрачной символикой. Рождество как предвестие конца.</p>
+            <span class="read-more">Открыть досье</span>
+          </div>
+        </button>
+        <button class="info-card reveal" data-modal="patrons">
+          <div class="info-card-image"><img src="images/филипп.jpg" alt="Меценаты и заказчики" data-alt="images/меценаты.jpg" data-art="philip"></div>
+          <div class="info-card-content">
+            <div class="file-number">Файл №03 // Спонсоры</div>
+            <h3>Меценаты и заказчики</h3>
+            <p>Богатые купцы и герцоги, покупавшие картины Босха. Биографии, которые говорят больше, чем любые комментарии. Грехи финансировали гениальность.</p>
+            <span class="read-more">Открыть досье</span>
+          </div>
+        </button>
+        <button class="info-card reveal" data-modal="context">
+          <div class="info-card-image"><img src="images/эпоха.jpg" alt="Эпоха страха" data-alt="images/чума.jpg|images/пляска.png" data-art="era"></div>
+          <div class="info-card-content">
+            <div class="file-number">Файл №04 // Контекст</div>
+            <h3>Эпоха страха</h3>
+            <p>Конец XV века. Чума, пожары, религиозные войны. Люди верили, что ад уже наступил. Апокалипсис не в будущем — он здесь.</p>
+            <span class="read-more">Открыть досье</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Архив фрагментов</h2>
+        <p>Детали, извлечённые из основного объекта исследования. Классифицированы по степени опасности.</p>
+      </div>
+      <div class="gallery-grid">
+        <button class="gallery-item reveal" data-frag="1">
+          <span class="item-number">FRG-001</span>
+          <img src="images/жаба.png" alt="Жаба под ногами" data-alt="images/жаба.jpg" data-art="toad">
+          <span class="caption">Символ ереси // Улика №1</span>
+        </button>
+        <button class="gallery-item reveal" data-frag="2">
+          <span class="item-number">FRG-002</span>
+          <img src="images/башня.png" alt="Вавилонская башня" data-alt="images/вавилон.jpg" data-art="tower">
+          <span class="caption">Символ гордыни // Улика №2</span>
+        </button>
+        <button class="gallery-item reveal" data-frag="0">
+          <span class="item-number">FRG-003</span>
+          <img src="images/звезда.png" alt="Вифлеемская звезда" data-alt="images/звезда.jpg" data-art="star">
+          <span class="caption">Астрологический код // Фрагмент</span>
+        </button>
+        <button class="gallery-item reveal" data-frag="0">
+          <span class="item-number">FRG-004</span>
+          <img src="images/валтасар.png" alt="Чёрный волхв Валтасар" data-alt="images/валтасар.jpg" data-art="balthazar">
+          <span class="caption">Нигредо // Фрагмент</span>
+        </button>
+        <button class="gallery-item reveal" data-frag="0">
+          <span class="item-number">FRG-005</span>
+          <img src="images/алтарь.png" alt="Треснувший алтарь" data-alt="images/алтарь.jpg" data-art="altar">
+          <span class="caption">Три эры // Фрагмент</span>
+        </button>
+        <button class="gallery-item reveal" data-frag="0">
+          <span class="item-number">FRG-006</span>
+          <img src="images/нигредо.png" alt="Чёрный король" data-alt="images/король.jpg" data-art="nigredo">
+          <span class="caption">Алхимия // Фрагмент</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Протоколы эпохи</h2>
+        <p>Документы, фиксирующие состояние мира на момент создания картины. Мир уже жил в аду.</p>
+      </div>
+      <div class="context-grid">
+        <div class="context-item reveal">
+          <img src="images/чума.jpg" alt="Эпидемия чумы" data-alt="images/пляска.png" data-art="plague">
+          <div class="protocol-number">Протокол №1493</div>
+          <span class="year">1493–1496</span>
+          <h4>Эпидемия чумы</h4>
+          <p>Нидерланды охвачены новой волной чумы. Города пустеют, семьи вымирают целиком. Смерть стала повседневностью.</p>
+        </div>
+        <div class="context-item reveal">
+          <img src="images/голод.jpg" alt="Пожары и голод" data-alt="images/город.png" data-art="famine">
+          <div class="protocol-number">Протокол №1490</div>
+          <span class="year">1490-е</span>
+          <h4>Пожары и голод</h4>
+          <p>Неурожаи следуют один за другим. Деревни горят дотла. Люди видят в этом божественную кару.</p>
+        </div>
+        <div class="context-item reveal">
+          <img src="images/костёр.jpg" alt="Проповеди Савонаролы" data-alt="images/костер.jpg" data-art="bonfire">
+          <div class="protocol-number">Протокол №1498</div>
+          <span class="year">1498</span>
+          <h4>Проповеди Савонаролы</h4>
+          <p>Монах в Флоренции предсказывает апокалипсис. Тысячи сжигают свои вещи на «костре тщеславия».</p>
+        </div>
+        <div class="context-item reveal">
+          <img src="images/антихрист.jpg" alt="Страх Антихриста" data-alt="images/антихрист.png" data-art="antichrist">
+          <div class="protocol-number">Протокол №1500</div>
+          <span class="year">1500</span>
+          <h4>Страх Антихриста</h4>
+          <p>Рубеж веков. Многие верят, что именно сейчас должен прийти Антихрист. Каждый странный знак — его проявление.</p>
+        </div>
+        <div class="context-item active-protocol reveal">
+          <div class="protocol-number">Протокол №<span id="curYear">2026</span></div>
+          <span class="year" id="curTime">АКТИВЕН СЕЙЧАС</span>
+          <h4>Цикл продолжается</h4>
+          <p>Наблюдение зафиксировано. Человек снова ищет знаки конца света — и снова не замечает, что сам их создаёт. Босх писал это пятьсот лет назад. Ничего не изменилось.</p>
+        </div>
+      </div>
+
+      <div class="apoc reveal">
+        <div class="stamp">[ ПРОВЕРЕНО ЦЕНЗУРОЙ // АРХИВ №0477 ]</div>
+        <p>Говорят, перед концом времён дьявол не явится с рогами и мечом — он придёт как щедрый гость в
+          <span class="lnk" data-clue-link="5">багровом плаще<span class="tip">[ Улика №05: Волхв в красном плаще ]</span></span>,
+          с золотом в руках и тихим голосом. И люди упадут перед ним на колени, принимая яд за благословение, не заметив, что у его ног
+          <span class="lnk" data-clue-link="1">сидит жаба<span class="tip">[ Улика №01: Жаба под ногами ]</span></span>,
+          а за спиной <span class="lnk" data-clue-link="2">рушатся храмы<span class="tip">[ Улика №02: Вавилонская башня ]</span></span>.</p>
+        <div class="src">— Выдержка из апокрифа XV века // Дополнение Архива №0477 (статус: неканонический текст)</div>
+        <div class="code">ШИФР ФРАГМЕНТА: APOC-1495 // СОВПАДЕНИЕ С КОМПОЗИЦИЕЙ: 94%</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PAINTING ================= -->
+<div class="page" id="page-painting">
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Улики на холсте</h2>
+        <p>Триптих закрыт — вы видите гризайли внешней стороны. Откройте створки, чтобы увидеть цветную живопись. Символы не видны глазу: включите режим «Рентген», чтобы проявить подмалёвок. Изучите 2 из 4 улик, чтобы снять блокировку с центральной фигуры.</p>
+      </div>
+
+      <div class="terminal reveal">
+        <div class="controls" id="controls">
+          <div class="ctl-status" id="ctlStatus">Объект: Поклонение волхвов // ок. 1475</div>
+          <div class="ctl-group">
+            <div class="side-switch" id="sideSwitch" role="group" aria-label="Сторона триптиха">
+              <button class="side-btn" id="btnOuter" aria-pressed="false">Внешняя</button>
+              <button class="side-btn active" id="btnInner" aria-pressed="true">Внутренняя</button>
+            </div>
+            <div class="toggle-wrap" id="xrayWrap">
+              <span class="lbl-off">Обычный</span>
+              <div class="switch" id="xraySwitch" role="switch" tabindex="0" aria-checked="false" aria-label="Режим рентгена"></div>
+              <span class="lbl-on">Рентген</span>
+            </div>
+            <div class="counter">ИЗУЧЕНО: <b id="viewedCount">0</b> / <b>2</b></div>
+            <button class="mini-btn" id="resetBtn">Сброс протокола</button>
+          </div>
+        </div>
+
+        <div class="canvas" id="canvas">
+          <!-- ВНУТРЕННЯЯ СТОРОНА -->
+          <div class="tri-side on" id="sideInner">
+            <div class="tri-panel">
+              <img src="images/левая.jpg" alt="Левая створка: донаторы" data-alt="images/левая.png" data-art="donor">
+              <div class="hinge r"></div>
+              <div class="tri-tag">Левая створка // Донаторы</div>
+            </div>
+            <div class="tri-panel wide">
+              <img src="images/центр.jpg" alt="Центральная створка: Поклонение волхвов" data-alt="images/центр.png|images/картина.jpg|images/картина.png" data-art="adoration">
+              <div class="hinge l"></div><div class="hinge r"></div>
+              <div class="tri-tag">Центр // Поклонение волхвов</div>
+            </div>
+            <div class="tri-panel">
+              <img src="images/правая.jpg" alt="Правая створка: святой Христофор" data-alt="images/правая.png" data-art="saint">
+              <div class="hinge l"></div>
+              <div class="tri-tag">Правая створка // Св. Христофор</div>
+            </div>
+          </div>
+
+          <!-- ВНЕШНЯЯ СТОРОНА -->
+          <div class="tri-side" id="sideOuter">
+            <div class="tri-panel">
+              <img src="images/внешняя.jpg" alt="Внешняя сторона триптиха: гризайли" data-alt="images/внеш-центр.jpg|images/внешняя.png" data-art="grisaille">
+              <div class="tri-tag">Внешняя сторона // Гризайли · Благовещение</div>
+            </div>
+          </div>
+
+          <!-- РЕНТГЕН -->
+          <div class="xray-layer" id="xrayLayer">
+            <div class="xray-side"><span>СТВОРКА // ДАННЫЕ ОТСУТСТВУЮТ</span></div>
+            <div class="xray-mid">
+              <img src="images/рентген.jpg" alt="Рентгенограмма центральной створки" data-alt="images/рентген.png|images/центр.jpg" data-art="xray">
+            </div>
+            <div class="xray-side"><span>СТВОРКА // ДАННЫЕ ОТСУТСТВУЮТ</span></div>
+          </div>
+          <div class="sweep"></div>
+
+          <div class="xray-hint" id="xrayHint">
+            <b>[ УЛИКИ СКРЫТЫ ]</b>
+            <span>Включите режим «Рентген», чтобы проявить символы</span>
+            <em>клавиша X — быстрое переключение</em>
+          </div>
+
+          <svg class="threads" id="threads" aria-hidden="true"></svg>
+          <div class="lens" id="lens"></div>
+
+          <button class="clue-point" data-clue="1" style="top:79%;left:40%" aria-label="Улика 1: Жаба под ногами">1</button>
+          <button class="clue-point" data-clue="2" style="top:27%;left:62%" aria-label="Улика 2: Вавилонская башня">2</button>
+          <button class="clue-point" data-clue="3" style="top:11%;left:46%" aria-label="Улика 3: Тёмное небо">3</button>
+          <button class="clue-point" data-clue="4" style="top:50%;left:66%" aria-label="Улика 4: Странные фигуры">4</button>
+          <button class="clue-point locked" data-clue="5" style="top:57%;left:51%" aria-label="Улика 5: Волхв в красном плаще — заблокировано">5</button>
+        </div>
+
+        <div class="readout">
+          <div>Режим: <b id="roMode" class="xr-v">ОПТИЧЕСКИЙ</b></div>
+          <div>Створка: <b id="roSide">ВНУТРЕННЯЯ</b></div>
+          <div>Курсор: <b id="roXY">— / —</b></div>
+          <div>Сессия: <b id="roTime">00:00</b></div>
+        </div>
+      </div>
+
+      <div class="statusbar" id="statusbar">
+        СТАТУС РАССЛЕДОВАНИЯ: <b id="statusTitle">ПЕРВИЧНЫЙ ОСМОТР</b> // <span id="statusText">включите рентген, чтобы увидеть скрытые улики</span>
+      </div>
+
+      <div class="legend" id="legend">
+        <button class="leg" data-clue="1"><div class="n">УЛИКА №01</div><div class="t">Жаба под ногами</div></button>
+        <button class="leg" data-clue="2"><div class="n">УЛИКА №02</div><div class="t">Вавилонская башня</div></button>
+        <button class="leg" data-clue="3"><div class="n">УЛИКА №03</div><div class="t">Тёмное небо</div></button>
+        <button class="leg" data-clue="4"><div class="n">УЛИКА №04</div><div class="t">Странные фигуры</div></button>
+        <button class="leg locked" data-clue="5" id="finalLeg"><div class="n">УЛИКА №05 // ЗАБЛОКИРОВАНО</div><div class="t">Волхв в красном плаще</div></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= DOSSIER ================= -->
+<div class="page" id="page-dossier">
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Досье субъекта</h2>
+        <p>АРХИВ №0477 // FRG-001 «Волхв в красном плаще». Статус объекта: не идентифицирован. Уровень допуска: ОМЕГА.</p>
+      </div>
+
+      <div class="gate" id="dossierGate">
+        <span class="ico">⌷</span>
+        <b>ДОСТУП ЗАКРЫТ</b>
+        <span>Изучите 2 улики в режиме «Рентген» и откройте Улику №05 «Волхв в красном плаще».</span>
+      </div>
+
+      <div class="dossier hidden" id="dossierBody">
+        <div class="dos-img" id="dosImg">
+          <img src="images/волхв.png" alt="Волхв в красном плаще — крупный план" data-alt="images/волхв.jpg|images/центр.jpg" data-art="magus">
+          <div class="tri-tag">FRG-001 // УВЕЛИЧЕНИЕ 400%</div>
+        </div>
+        <div class="dos-body">
+          <h3>Волхв в красном плаще</h3>
+          <div class="dos-meta">
+            <span class="chip red">Статус: не идентифицирован</span>
+            <span class="chip gold">Критическая аномалия композиции</span>
+            <span class="chip">Слой №4</span>
+          </div>
+
+          <h4>1. Первичный осмотр и анатомические маркеры</h4>
+          <p><strong>Кинетика и положение в пространстве.</strong> Субъект нарушает фундаментальный иконографический закон «Поклонения волхвов»: в отличие от остальных паломников, он не преклоняет колени перед Младенцем. Корпус развёрнут вполоборота, осанка прямая, взгляд холодный и отстранённый. Это поза не просителя, а ревизора, прибывшего оценить масштаб грядущей катастрофы.</p>
+          <p><strong>Маркер разложения (язва на голени).</strong> На открытой ноге субъекта зафиксирована гноящаяся рана — в визуальном коде XV века это прямой стигмат чумы («антонова огня»), проказы или духовного распада. Плоть носителя «священного дара» уже поражена гниением.</p>
+          <p><strong>Покров и орнамент.</strong> Тяжёлый багровый плащ контрастирует с нищетой руин. На подоле и рукавах обнаружена микроскопическая вышивка со сценами насилия и языческих жертвоприношений, скрытая от беглого взгляда.</p>
+
+          <h4>2. Протоколы идентификации (конфликтующие гипотезы)</h4>
+          <div class="protos">
+            <div class="proto"><b>[ Протокол А // Теологический ]: Лжемессия (Антихрист)</b><span>Согласно трактату Адсона из Монтье-ан-Дера, Антихрист явится в мир в облике благочестивого царя, приносящего богатые дары, чтобы обмануть даже избранных. Красный плащ — не знак мученичества, а символ власти Князя мира сего.</span></div>
+            <div class="proto b"><b>[ Протокол Б // Алхимический ]: Красный Король (Rubedo)</b><span>В герметической традиции багровый цвет обозначает финальную стадию Великого Делания — трансмутацию материи через её полное разрушение. Субъект выступает как бездушный катализатор: он не спасает мир, а запускает процесс его переплавки.</span></div>
+            <div class="proto c"><b>[ Протокол В // Историко-политический ]: Ирод / неназванный тиран</b><span>Субъект — собирательный образ земной власти, которая приходит к колыбели нового мира исключительно с целью разведки. Его дар — не знак покорности, а печать скрытого договора и предстоящего предательства.</span></div>
+          </div>
+
+          <h4>3. Переключатель восприятия</h4>
+          <div class="perception" role="group" aria-label="Режим восприятия">
+            <button class="active" id="viewPilgrim" aria-pressed="true">Взгляд паломника</button>
+            <button id="viewInquisitor" aria-pressed="false">Взгляд инквизитора</button>
+          </div>
+          <div class="fixation" id="fixation">
+            <b>ФИКСАЦИЯ:</b>
+            <span id="fixationText">Благородный владыка Востока. Богатый дар в руках, золотая корона у ног, смиренное участие в великом чуде Рождества.</span>
+          </div>
+
+          <button class="reveal-btn" id="revealBtn">[ Открыть скрытый файл: реконструкция мотива ]</button>
+          <div class="transcript hidden" id="transcript">
+            <span class="hd">[ АУДИО-ТРАНСКРИПЦИЯ // ИСТОЧНИК: ХОЛСТ, СЛОЙ №4 ]</span>
+            «Ты пришёл в мир, который уже мёртв. Посмотри на руины за моей спиной, на жабу у моих ног, на людей, которые не видят дальше собственного хлева. Они всё равно построят новую Вавилонскую башню. Я приношу Тебе не золото — я приношу Тебе правду о том, кого Ты собираешься спасать».
+            <span class="hd" style="margin-top:.7rem">[ КОНЕЦ ЗАПИСИ ]</span>
+          </div>
+
+          <div class="dos-next">
+            <button class="btn gold" id="toVerdictBtn">Перейти к вердикту</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= VERSIONS ================= -->
+<div class="page" id="page-versions">
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Четыре версии</h2>
+        <p>Разные трактовки одной картины. Изучите каждую перед формированием собственного вывода. Четвёртая версия — секретная, открывается после изучения трёх основных.</p>
+      </div>
+
+      <div class="versions-tabs">
+        <button class="version-tab active" data-version="antichrist">Антихрист</button>
+        <button class="version-tab" data-version="alchemy">Алхимия</button>
+        <button class="version-tab" data-version="redemption">Искупление</button>
+        <button class="version-tab secret locked" data-version="politics" id="politicsTab">Политика</button>
+      </div>
+
+      <div class="version-content active" id="version-antichrist">
+        <div class="version-card">
+          <div class="version-number">Версия №01 // основная гипотеза</div>
+          <h3>Антихрист</h3>
+          <p>Волхв в красном плаще — не даритель, а предвестник конца света. Жаба под его ногами, руины на заднем плане, тёмное небо — всё это знаки приближающегося апокалипсиса, описанного в Откровении Иоанна Богослова.</p>
+          <p>Босх как будто говорит: то, что вы видите как начало — на самом деле конец. Рождение Спасителя одновременно есть начало его пути на Голгофу и предвестие второго пришествия, когда он вернётся уже не младенцем, а судией.</p>
+          <div class="evidence-list">
+            <h4></h4>
+            <ul>
+              <li>Жаба — символ нечистой силы из книги Откровения</li>
+              <li>Руины — падший Вавилон, город греха</li>
+              <li>Тёмное небо — пророчество о дне Господнем</li>
+              <li>Поза волхва напоминает описание ложного пророка</li>
+              <li>Отсутствие нимба у волхва при наличии его у других фигур</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="version-content" id="version-alchemy">
+        <div class="version-card">
+          <div class="version-number">Версия №02 // альтернативная трактовка</div>
+          <h3>Алхимия</h3>
+          <p>Картина — зашифрованный алхимический трактат. Босх верил в силу алхимии и был знаком с её принципами. Три волхва представляют три стадии Великого Делания: нигредо (чёрное разложение), альбедо (белое очищение) и рубедо (красное завершение).</p>
+          <p>Золото, ладан и мирра — не просто дары, а алхимические ингредиенты. Жаба — символ первой стадии, нигредо. Руины — разрушение старого вещества перед трансформацией. Младенец — философский камень, конечная цель алхимической работы.</p>
+          <div class="evidence-list">
+            <h4></h4>
+            <ul>
+              <li>Три волхва = три стадии алхимического процесса</li>
+              <li>Жаба = нигредо, первая стадия разложения</li>
+              <li>Красный плащ = рубедо, завершающая стадия</li>
+              <li>Дары = алхимические ингредиенты</li>
+              <li>Руины = разрушение старого перед трансформацией</li>
+              <li>Босх верил в алхимию как путь духовной трансформации</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="version-content" id="version-redemption">
+        <div class="version-card">
+          <div class="version-number">Версия №03 // традиционная трактовка</div>
+          <h3>Искупление</h3>
+          <p>Традиционная трактовка: сцена поклонения как символ принятия Христа всеми народами мира. Мрачные детали — не признаки Антихриста, а напоминание о греховности мира, который нуждается в спасении.</p>
+          <p>Босх показывает контраст: рождение Спасителя происходит в мире, полном греха и разрушения. Руины — это падший мир до прихода Христа. Тёмное небо — тьма, которую рассеивает свет Рождества. Жаба — грех, который побеждается верой.</p>
+          <div class="evidence-list">
+            <h4></h4>
+            <ul>
+              <li>Традиционная иконография поклонения волхвов</li>
+              <li>Три волхва = три известных возраста и три континента</li>
+              <li>Дары символизируют царственность, божественность и смертность</li>
+              <li>Мрачные детали как контраст со светом Рождества</li>
+              <li>Босх был членом религиозного братства, не еретиком</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="version-content" id="version-politics">
+        <div class="version-card secret">
+          <div class="version-number">Версия №04 // секретная трактовка</div>
+          <h3>Политическая аллегория</h3>
+          <p>Картина — зашифрованное политическое послание. Босх жил в эпоху, когда Нидерланды находились под властью Бургундского герцогства, а затем перешли к Габсбургам. Каждый элемент картины может быть прочитан как комментарий к современной художнику политической ситуации.</p>
+          <p>Волхв в красном плаще — не библейский персонаж, а аллегория иноземного правителя, приносящего дары, но несущего угнетение. Жаба под его ногами — символ ереси, которой обвиняли местных жителей. Руины на заднем плане — разрушенные города Нидерландов в результате войн и налогов.</p>
+          <p>Три волхва могут представлять три враждебные силы, угнетающие нидерландский народ: испанскую корону, католическую церковь и феодальную знать. Младенец на коленях Марии — символ надежды на освобождение, но надежды хрупкой, окружённой тьмой.</p>
+          <div class="evidence-list">
+            <h4></h4>
+            <ul>
+              <li>Красный плащ волхва напоминает одежду бургундских придворных</li>
+              <li>Руины похожи на разрушенные нидерландские города того периода</li>
+              <li>Странные фигуры на заднем плане напоминают солдат наёмных армий</li>
+              <li>Босх был близок к городским элитам, знавшим политическую ситуацию</li>
+              <li>Тёмное небо может символизировать «тьму» иностранного господства</li>
+              <li>Картина создавалась в период нарастающего сопротивления Габсбургам</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="version-progress" id="versionProgress">
+        ИЗУЧЕНО ВЕРСИЙ: <b id="versionCount">0</b> / <b>3</b> // изучите три основные версии, чтобы разблокировать секретную
+      </div>
+
+      <div class="version-nav hidden" id="versionNav">
+        <p>Все версии изучены. Переход к итоговому заключению.</p>
+        <button class="btn gold" id="versionsToVerdict">Перейти к вердикту</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= VERDICT ================= -->
+<div class="page" id="page-verdict">
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Вердикт исследователя</h2>
+        <p>Итоговый вывод на основе изученных улик и рассмотренных версий. Выберите свою интерпретацию.</p>
+      </div>
+
+      <div class="verdict reveal">
+        <h3>Заключение</h3>
+        <p>После изучения улик и рассмотрения четырёх версий трактовки я прихожу к следующему выводу: картина «Поклонение волхвов» Иеронима Босха действительно содержит элементы, которые можно интерпретировать как образ Антихриста, но эта интерпретация не является единственно верной.</p>
+        <p>Жаба, руины, тёмное небо, тревожная поза волхва — всё это реальные детали, которые выбиваются из традиционной иконографии Рождества. Босх намеренно создал тревожную атмосферу, и эта тревога не случайна: человек сам повинен в конце, который он ожидает.</p>
+        <p>Алхимическая трактовка также имеет под собой основания. Политическая версия объясняет мрачность картины через призму современной художнику реальности. А традиционная трактовка напоминает, что Босх был благочестивым человеком, членом религиозного братства.</p>
+        <p>Возможно, истина лежит на пересечении всех четырёх версий. Босх мог создать многослойное произведение, которое одновременно говорит о конце света, о духовной трансформации, о политическом угнетении и о необходимости спасения. Именно эта многозначность делает картину такой притягательной спустя пятьсот лет.</p>
+
+        <div class="latin" id="latin" tabindex="0">
+          <span id="latinText">«Quoniam venit dies magnus irae ipsorum: et quis poterit stare?»</span>
+          <span class="src">// Откровение Иоанна Богослова, 6:17 · Вульгата</span>
+        </div>
+
+        <div class="v-title">Выберите свою версию:</div>
+        <div class="v-grid">
+          <button class="v-btn" data-verdict="antichrist">Антихрист</button>
+          <button class="v-btn" data-verdict="alchemy">Алхимия</button>
+          <button class="v-btn" data-verdict="redemption">Искупление</button>
+          <button class="v-btn" data-verdict="politics">Политика</button>
+        </div>
+
+        <div class="flag hidden" id="verdictFlag">
+          <span class="ico">⚑</span>
+          <b id="flagText">Вердикт зафиксирован</b>
+          <span>ДЕЛО ЗАКРЫТО // АРХИВ №0477</span>
+        </div>
+
+        <div class="final-line" id="finalLine">Дело не закрыто. Расследование продолжается.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= SOURCES ================= -->
+<div class="page" id="page-sources">
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Источники</h2>
+        <p>Материалы, использованные при подготовке исследования. Книги, статьи и архивные документы.</p>
+      </div>
+      <div class="sources-grid">
+        <div class="source-card personal reveal">
+          <div class="source-type">Источник №00 // устный архив (личный опыт)</div>
+          <h4>Записи и воспоминания о проповедях конца света</h4>
+          <div class="source-author">Пережитые в семье</div>
+          <div class="source-year">Этот проект стал попыткой осмыслить и визуализировать то, как сознание человека в кризисе конструирует образы Апокалипсиса, и как страх перед концом времён превращается в замкнутую систему символов.</div>
+        </div>
+        <div class="source-card reveal">
+          <div class="source-type">Книга // основной источник</div>
+          <h4>Босх</h4>
+          <div class="source-author">Вальтер Бозинг</div>
+          <div class="source-year">Taschen, 2010</div>
+        </div>
+        <div class="source-card reveal">
+          <div class="source-type">Книга // исторический контекст</div>
+          <h4>Осень Средневековья</h4>
+          <div class="source-author">Йохан Хёйзинга</div>
+          <div class="source-year">1919</div>
+        </div>
+        <div class="source-card reveal">
+          <div class="source-type">Первоисточник // теология</div>
+          <h4>Об Антихристе</h4>
+          <div class="source-author">Адсо из Монтье-ан-Дера</div>
+          <div class="source-year">X век</div>
+        </div>
+        <div class="source-card reveal">
+          <div class="source-type">Статья // теория об Антихристе</div>
+          <h4>Иероним Босх и апокалиптические видения</h4>
+          <div class="source-author">Жак Комарофф</div>
+          <div class="source-year">Journal of Art History, 2005</div>
+        </div>
+        <div class="source-card reveal">
+          <div class="source-type">Книга // алхимическая трактовка</div>
+          <h4>Алхимия и искусство Босха</h4>
+          <div class="source-author">Йозеф Лео Баккер</div>
+          <div class="source-year">Amsterdam University Press, 2001</div>
+        </div>
+        <div class="source-card reveal">
+          <div class="source-type">Книга // политический контекст</div>
+          <h4>Нидерланды в эпоху Босха</h4>
+          <div class="source-author">Питер Арндт</div>
+          <div class="source-year">Oxford University Press, 2012</div>
+        </div>
+        <div class="source-card reveal">
+          <div class="source-type">Первоисточник // апокриф</div>
+          <h4>О пришествии Антихриста</h4>
+          <div class="source-author">Псевдо-Мефодий</div>
+          <div class="source-year">V век н.э.</div>
+        </div>
+        <div class="source-card reveal">
+          <div class="source-type">Первоисточник // богословие</div>
+          <h4>Трактат о конце света</h4>
+          <div class="source-author">Иоахим Флорский</div>
+          <div class="source-year">XII век</div>
+        </div>
+        <div class="source-card reveal">
+          <div class="source-type">Литература // сатира</div>
+          <h4>Корабль дураков</h4>
+          <div class="source-author">Себастьян Брант</div>
+          <div class="source-year">1494</div>
+        </div>
+        <div class="source-card reveal">
+          <div class="source-type">Архив // музейный каталог</div>
+          <h4>Метрополитен-музей. Каталог коллекции</h4>
+          <div class="source-author">The Metropolitan Museum of Art</div>
+          <div class="source-year">New York, 2018</div>
+        </div>
+        <div class="source-card reveal">
+          <div class="source-type">Онлайн-ресурс</div>
+          <h4>The Bosch Research and Conservation Project</h4>
+          <div class="source-author">boschproject.org</div>
+          <div class="source-year">2010–2016</div>
+        </div>
+        <div class="source-card reveal">
+          <div class="source-type">Первоисточник // Библия</div>
+          <h4>Вульгата. Откровение Иоанна Богослова</h4>
+          <div class="source-author">Библия, латинский перевод</div>
+          <div class="source-year">IV век н.э.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">ШИФР БОСХА</div>
+      <p>Интерактивное исследование картины Иеронима Босха «Поклонение волхвов» и теории об Антихристе в ренессансной живописи.</p>
+      <p style="margin-top:.8rem;font-size:.66rem;color:var(--text-dim)">// СТАТУС: АКТИВНО<br>// ПОСЛЕДНЕЕ ОБНОВЛЕНИЕ: 2026</p>
+    </div>
+    <div>
+      <h4>Навигация</h4>
+      <a data-page="home">Главная</a>
+      <a data-page="painting">Картина</a>
+      <a data-page="dossier">Досье</a>
+      <a data-page="versions">Версии</a>
+      <a data-page="verdict">Вердикт</a>
+      <a data-page="sources">Источники</a>
+    </div>
+    <div>
+      <h4>Автор проекта</h4>
+      <p><strong style="color:var(--text)">Михайлова Т. А.</strong></p>
+      <p style="margin-top:.7rem"><strong style="color:var(--accent)">Email:</strong><br>
+      <a href="mailto:mihajlovatatana334@gmail.com">mihajlovatatana334@gmail.com</a></p>
+    </div>
+    <div>
+      <h4>О проекте</h4>
+      <p>Курсовая работа по дисциплине «ПМ.08 Разработка дизайна веб-приложений»</p>
+      <p style="margin-top:.8rem;font-size:.66rem;color:var(--text-dim)">// САНКТ-ПЕТЕРБУРГ<br>// 2026</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="sys" id="sysLine">[ СИСТЕМА РАБОТАЕТ В ШТАТНОМ РЕЖИМЕ ]</div>
+    <div class="cr">© 2026 ШИФР БОСХА // ВСЕ ПРАВА ЗАЩИЩЕНЫ</div>
+  </div>
+</footer>
+
+<button class="up" id="upBtn" aria-label="Наверх">↑</button>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="m-box">
+    <button class="m-close" id="modalClose" aria-label="Закрыть">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="modal alert" id="alertModal" role="alertdialog" aria-modal="true">
+  <div class="m-box">
+    <div class="hd" id="alertHead">[ ВНИМАНИЕ // ПРОТОКОЛ НАРУШЕН ]</div>
+    <div id="alertBody"></div>
+    <div class="m-actions"><button class="btn" id="alertBtn">Принять</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+
+/* ================= ART FALLBACKS ================= */
+var ART={
+  hell:{c1:'#1a0505',c2:'#0d0d0d',ac:'#d91414',fig:'city',t:'САД ЗЕМНЫХ НАСЛАЖДЕНИЙ',s:'АД // ПРАВАЯ ПАНЕЛЬ'},
+  bosch:{c1:'#171210',c2:'#0d0b09',ac:'#c9a227',fig:'figure',t:'ИЕРОНИМ БОСХ',s:'ПОРТРЕТ НЕ СОХРАНИЛСЯ'},
+  adoration:{c1:'#241611',c2:'#0f0906',ac:'#c9a227',fig:'arch',t:'ПОКЛОНЕНИЕ ВОЛХВОВ',s:'ЦЕНТРАЛЬНАЯ СТВОРКА'},
+  donor:{c1:'#1b1410',c2:'#0d0a08',ac:'#8a6a3a',fig:'kneel',t:'ДОНАТОРЫ',s:'ЛЕВАЯ СТВОРКА'},
+  saint:{c1:'#181a1c',c2:'#0b0c0d',ac:'#7a8b99',fig:'figure',t:'СВ. ХРИСТОФОР',s:'ПРАВАЯ СТВОРКА'},
+  grisaille:{c1:'#1c1c1c',c2:'#0e0e0e',ac:'#9a9a9a',fig:'arch',t:'БЛАГОВЕЩЕНИЕ',s:'ГРИЗАЙЛЬ // ВНЕШНЯЯ СТОРОНА'},
+  xray:{c1:'#04120c',c2:'#020806',ac:'#7fd1a8',fig:'skeleton',t:'РЕНТГЕНОГРАММА',s:'СЛОЙ №4'},
+  magus:{c1:'#2a0f0f',c2:'#120606',ac:'#d91414',fig:'crown',t:'ВОЛХВ В БАГРОВОМ',s:'FRG-001'},
+  philip:{c1:'#14101c',c2:'#0a080e',ac:'#7a8b99',fig:'figure',t:'ФИЛИПП II',s:'КОРОЛЬ // КОЛЛЕКЦИОНЕР'},
+  era:{c1:'#161210',c2:'#0b0908',ac:'#c9a227',fig:'kneel',t:'ПЛЯСКА СМЕРТИ',s:'XV ВЕК'},
+  plague:{c1:'#12100e',c2:'#080706',ac:'#9c9c9c',fig:'skull',t:'ЧУМА',s:'ПРОТОКОЛ №1493'},
+  famine:{c1:'#171008',c2:'#0b0805',ac:'#e0a82e',fig:'flames',t:'ГОЛОД И ПОЖАРЫ',s:'ПРОТОКОЛ №1490'},
+  bonfire:{c1:'#1c0d06',c2:'#0e0704',ac:'#ff3b2f',fig:'flames',t:'КОСТЁР ТЩЕСЛАВИЯ',s:'ПРОТОКОЛ №1498'},
+  antichrist:{c1:'#1c0808',c2:'#0d0404',ac:'#d91414',fig:'crown',t:'АНТИХРИСТ',s:'ПРОТОКОЛ №1500'},
+  toad:{c1:'#101408',c2:'#080a05',ac:'#7fd1a8',fig:'toad',t:'ЖАБА',s:'FRG-001'},
+  tower:{c1:'#141210',c2:'#0a0908',ac:'#c9a227',fig:'tower',t:'ВАВИЛОНСКАЯ БАШНЯ',s:'FRG-002'},
+  star:{c1:'#0c1018',c2:'#06080c',ac:'#e0a82e',fig:'star',t:'ВИФЛЕЕМСКАЯ ЗВЕЗДА',s:'FRG-003'},
+  balthazar:{c1:'#120e0a',c2:'#080605',ac:'#c9a227',fig:'crown',t:'ВАЛТАСАР',s:'FRG-004'},
+  altar:{c1:'#121212',c2:'#080808',ac:'#7a8b99',fig:'altar',t:'ТРЕСНУВШИЙ АЛТАРЬ',s:'FRG-005'},
+  nigredo:{c1:'#0e0a10',c2:'#060408',ac:'#8b0000',fig:'crown',t:'ЧЁРНЫЙ КОРОЛЬ',s:'FRG-006'}
+};
+function figSVG(kind,ac,bg){
+  switch(kind){
+    case 'figure':return '<path d="M110 340 q6 -100 40 -118 q34 18 40 118 z" fill="'+ac+'" opacity=".28"/><circle cx="150" cy="200" r="22" fill="'+ac+'" opacity=".35"/><path d="M122 190 q28 -34 56 0" fill="none" stroke="'+ac+'" stroke-width="2" opacity=".6"/>';
+    case 'kneel':return '<path d="M80 340 q8 -60 34 -70 q26 10 34 70 z" fill="'+ac+'" opacity=".3"/><circle cx="114" cy="256" r="16" fill="'+ac+'" opacity=".38"/><path d="M160 340 q8 -52 30 -62 q22 10 30 62 z" fill="'+ac+'" opacity=".22"/><circle cx="190" cy="266" r="14" fill="'+ac+'" opacity=".3"/>';
+    case 'arch':return '<path d="M50 360 L50 170 q100 -100 200 0 L250 360" fill="none" stroke="'+ac+'" stroke-width="2" opacity=".55"/><path d="M110 340 q6 -90 40 -106 q34 16 40 106 z" fill="'+ac+'" opacity=".26"/><circle cx="150" cy="216" r="20" fill="'+ac+'" opacity=".34"/><path d="M70 340 q6 -56 28 -66 q22 10 28 66 z" fill="'+ac+'" opacity=".18"/><path d="M174 340 q6 -56 28 -66 q22 10 28 66 z" fill="'+ac+'" opacity=".18"/><path d="M150 96 l6 14 15 2 -11 10 3 15 -13 -8 -13 8 3 -15 -11 -10 15 -2 z" fill="'+ac+'" opacity=".8"/>';
+    case 'skeleton':return '<circle cx="150" cy="170" r="24" fill="none" stroke="'+ac+'" stroke-width="2" opacity=".85"/><circle cx="141" cy="166" r="5" fill="'+bg+'"/><circle cx="159" cy="166" r="5" fill="'+bg+'"/><path d="M150 194 L150 300 M150 220 q-30 8 -40 26 M150 220 q30 8 40 26 M150 240 q-26 8 -34 22 M150 240 q26 8 34 22 M150 300 L122 360 M150 300 L178 360" stroke="'+ac+'" stroke-width="2" fill="none" opacity=".75"/><circle cx="150" cy="230" r="58" fill="none" stroke="'+ac+'" stroke-width=".8" opacity=".3"/>';
+    case 'city':return '<path d="M40 360 L40 250 L70 250 L70 220 L95 220 L95 260 L120 260 L120 200 L150 170 L180 200 L180 250 L210 250 L210 210 L240 210 L240 260 L260 260 L260 360 z" fill="'+ac+'" opacity=".22"/><path d="M120 200 q-8 -30 10 -46 q-2 20 12 24 q-4 -26 14 -40 q2 24 14 32 q10 10 4 30 z" fill="'+ac+'" opacity=".55"/><path d="M210 210 q-6 -22 8 -34 q-2 16 10 18 q-2 -18 10 -28 q2 18 10 24 q8 8 2 20 z" fill="'+ac+'" opacity=".4"/><circle cx="230" cy="120" r="26" fill="'+ac+'" opacity=".3"/>';
+    case 'skull':return '<circle cx="150" cy="210" r="46" fill="'+ac+'" opacity=".3"/><rect x="126" y="248" width="48" height="26" fill="'+ac+'" opacity=".3"/><circle cx="134" cy="204" r="11" fill="'+bg+'"/><circle cx="166" cy="204" r="11" fill="'+bg+'"/><path d="M150 222 l-7 14 h14 z" fill="'+bg+'"/><path d="M90 300 L210 330 M210 300 L90 330" stroke="'+ac+'" stroke-width="6" opacity=".3"/>';
+    case 'flames':return '<path d="M100 350 q-16 -70 20 -100 q-6 36 20 42 q-8 -48 24 -74 q2 42 26 56 q20 16 10 76 z" fill="'+ac+'" opacity=".4"/><path d="M128 350 q-8 -40 12 -58 q-2 22 12 26 q-4 -28 14 -42 q2 26 14 34 q12 10 6 40 z" fill="'+ac+'" opacity=".6"/><rect x="86" y="352" width="128" height="10" fill="'+ac+'" opacity=".3"/>';
+    case 'crown':return '<path d="M110 340 q6 -96 40 -112 q34 16 40 112 z" fill="'+ac+'" opacity=".28"/><circle cx="150" cy="208" r="22" fill="'+ac+'" opacity=".36"/><path d="M122 186 L128 158 L142 176 L150 150 L158 176 L172 158 L178 186 z" fill="'+ac+'" opacity=".85"/><circle cx="150" cy="150" r="4" fill="'+ac+'"/>';
+    case 'toad':return '<ellipse cx="150" cy="270" rx="62" ry="42" fill="'+ac+'" opacity=".35"/><circle cx="126" cy="232" r="13" fill="'+ac+'" opacity=".5"/><circle cx="174" cy="232" r="13" fill="'+ac+'" opacity=".5"/><circle cx="126" cy="232" r="5" fill="'+bg+'"/><circle cx="174" cy="232" r="5" fill="'+bg+'"/><path d="M96 292 q-24 10 -30 32 M204 292 q24 10 30 32 M118 306 q-8 16 -4 30 M182 306 q8 16 4 30" stroke="'+ac+'" stroke-width="6" fill="none" opacity=".4"/>';
+    case 'tower':return '<path d="M96 360 L96 260 L118 260 L118 216 L136 216 L136 176 L150 150 L164 176 L164 216 L182 216 L182 260 L204 260 L204 360 z" fill="'+ac+'" opacity=".3"/><path d="M96 290 h108 M118 240 h64 M136 196 h28" stroke="'+bg+'" stroke-width="3" opacity=".6"/><path d="M150 150 l4 -18 M138 160 l-12 -12 M162 160 l12 -12" stroke="'+ac+'" stroke-width="2" opacity=".6"/>';
+    case 'star':return '<path d="M150 130 l10 42 42 10 -42 10 -10 42 -10 -42 -42 -10 42 -10 z" fill="'+ac+'" opacity=".85"/><path d="M150 234 q4 60 -18 110" stroke="'+ac+'" stroke-width="3" fill="none" opacity=".5"/><circle cx="150" cy="182" r="8" fill="'+bg+'"/>';
+    case 'altar':return '<rect x="80" y="240" width="140" height="26" fill="'+ac+'" opacity=".35"/><rect x="96" y="266" width="108" height="80" fill="'+ac+'" opacity=".22"/><path d="M120 240 l14 26 -10 22 16 26 -8 32 M170 240 l-8 20 12 18" stroke="'+bg+'" stroke-width="3" fill="none" opacity=".8"/>';
+    default:return '';
+  }
+}
+function artSVG(kind){
+  var g=ART[kind]||ART.era;
+  return '<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+g.t+'">'
+    +'<defs><linearGradient id="bg-'+kind+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+g.c1+'"/><stop offset="1" stop-color="'+g.c2+'"/></linearGradient>'
+    +'<pattern id="h-'+kind+'" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="6" stroke="'+g.ac+'" stroke-width="1" opacity=".14"/></pattern></defs>'
+    +'<rect width="300" height="400" fill="url(#bg-'+kind+')"/><rect width="300" height="400" fill="url(#h-'+kind+')"/>'
+    +figSVG(g.fig,g.ac,g.c2)
+    +'<rect x="6" y="6" width="288" height="388" fill="none" stroke="'+g.ac+'" stroke-width="1" opacity=".3"/>'
+    +'<text x="150" y="382" text-anchor="middle" font-family="monospace" font-size="11" letter-spacing="2" fill="'+g.ac+'" opacity=".9">'+g.t+'</text>'
+    +'<text x="150" y="24" text-anchor="middle" font-family="monospace" font-size="8" letter-spacing="2" fill="'+g.ac+'" opacity=".55">'+g.s+' // РЕКОНСТРУКЦИЯ</text></svg>';
+}
+function hydrate(root){
+  $$('img[data-art]',root).forEach(function(img){
+    if(img.dataset.bound)return; img.dataset.bound='1';
+    var alts=(img.dataset.alt||'').split('|').filter(Boolean);
+    img.addEventListener('error',function(){
+      if(alts.length){img.src=alts.shift();return;}
+      var d=document.createElement('div');
+      d.className='art-fill';
+      d.innerHTML=artSVG(img.dataset.art);
+      if(img.parentNode)img.parentNode.replaceChild(d,img);
+    });
+    if(img.complete&&img.naturalWidth===0)img.dispatchEvent(new Event('error'));
+  });
+}
+hydrate();
+
+/* ================= SOUND ================= */
+var Sound=(function(){
+  var ctx=null,master=null,amb=null,on=true,started=false;
+  function ensure(){
+    if(ctx)return true;
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return false;
+    ctx=new AC(); master=ctx.createGain(); master.gain.value=on?1:0; master.connect(ctx.destination);
+    return true;
+  }
+  function ambient(){
+    if(!ensure()||amb)return;
+    amb=ctx.createGain(); amb.gain.value=.028;
+    var f=ctx.createBiquadFilter(); f.type='lowpass'; f.frequency.value=220;
+    var o1=ctx.createOscillator(); o1.type='sine'; o1.frequency.value=55;
+    var o2=ctx.createOscillator(); o2.type='sine'; o2.frequency.value=82.5;
+    var g2=ctx.createGain(); g2.gain.value=.35;
+    o1.connect(f); o2.connect(g2); g2.connect(f); f.connect(amb); amb.connect(master);
+    o1.start(); o2.start();
+    var lfo=ctx.createOscillator(); lfo.frequency.value=.07;
+    var lg=ctx.createGain(); lg.gain.value=.012; lfo.connect(lg); lg.connect(amb.gain); lfo.start();
+  }
+  function start(){ if(started)return; started=true; if(ensure()){ if(ctx.state==='suspended')ctx.resume(); ambient(); } }
+  function blip(freq,dur,type,vol){
+    if(!on||!ensure())return;
+    if(ctx.state==='suspended')ctx.resume();
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=type||'square'; o.frequency.value=freq;
+    g.gain.setValueAtTime(vol||.05,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+(dur||.09));
+    o.connect(g); g.connect(master); o.start(); o.stop(ctx.currentTime+(dur||.09)+.02);
+  }
+  return{
+    start:start,
+    click:function(){blip(760,.07,'square',.045);},
+    open:function(){blip(420,.12,'triangle',.05);},
+    scan:function(){blip(1180,.16,'sine',.035);},
+    alarm:function(){
+      if(!on||!ensure())return;
+      var o=ctx.createOscillator(),g=ctx.createGain();
+      o.type='sawtooth'; o.frequency.setValueAtTime(240,ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(90,ctx.currentTime+.55);
+      g.gain.setValueAtTime(.09,ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.6);
+      o.connect(g); g.connect(master); o.start(); o.stop(ctx.currentTime+.62);
+    },
+    unlock:function(){blip(196,.5,'sine',.07);setTimeout(function(){blip(294,.5,'sine',.05);},110);},
+    toggle:function(){on=!on;if(ensure()){master.gain.setTargetAtTime(on?1:0,ctx.currentTime,.05);if(on)start();}return on;}
+  };
+})();
+$('soundBtn').addEventListener('click',function(){
+  var on=Sound.toggle();
+  this.textContent=on?'[ ЗВУК: ВКЛ ]':'[ ЗВУК: ВЫКЛ ]';
+  this.classList.toggle('active',on);
+  this.setAttribute('aria-pressed',String(on));
+  if(on)Sound.click();
+});
+['pointerdown','keydown'].forEach(function(ev){
+  window.addEventListener(ev,function once(){Sound.start();window.removeEventListener(ev,once);},{once:true});
+});
+
+/* ================= DATA ================= */
+var CLUES={
+ 1:{t:'Улика №01: Жаба под ногами',s:'Критическое отклонение от канона',crit:true,
+   b:'<p>На первый взгляд — обычное болотное существо у края одежды волхва. В средневековом бестиарии жаба — не просто грязь, а прямое воплощение смертного греха, нечистой силы и вероотступничества.</p><h4>Поведение символа</h4><p>Она не убегает от святости Младенца, а спокойно сидит у ног дарителя, словно является частью его свиты.</p><h4>Отсылка к Откровению</h4><p>В книге Откровения (16:13) три нечистых духа выходят из пасти дракона, зверя и ложного пророка «подобно жабам». Прямая библейская параллель.</p><h4>Алхимический слой</h4><p>В алхимических трактатах жаба обозначает нигредо — первую стадию Великого Делания, полное разложение материи перед трансформацией.</p>',
+   n:'Возможно, Босх фиксирует момент, когда гниение уже началось внутри самой сцены спасения.'},
+ 2:{t:'Улика №02: Вавилонская башня',s:'Архитектурная аномалия',
+   b:'<p>На горизонте, вдали от мирного хлева, возвышается циклопическое недостроенное сооружение. Это не Иерусалим и не Вифлеем — это призрак Вавилонской башни, вечного памятника человеческой гордыне и попытке дотянуться до небес без помощи Бога.</p><h4>Библейская отсылка</h4><p>В книге Бытия Бог смешал языки строителей и рассеял их по земле. Башня осталась недостроенной — как останется недостроенной любая система, возведённая ради собственного величия.</p><h4>Апокалиптический смысл</h4><p>В Откровении Иоанна Богослова Вавилон — великий город греха, обречённый на падение. Его присутствие в рождественской сцене — сознательный анахронизм и знак конца эпохи.</p>',
+   n:'Башня выглядит покинутой, но не разрушенной до конца. Она служит напоминанием: любая система, построенная людьми ради собственного величия, обречена на утрату общего языка и крах.'},
+ 3:{t:'Улика №03: Тёмное небо',s:'Атмосферная аномалия',
+   b:'<p>В традиционной рождественской иконографии ночное небо прорезает ослепительный, торжествующий свет, возвещающий миру о чуде. У Босха небеса над Вифлеемом затянуты тяжёлой, удушливой мглой, напоминающей пепел после великого пожара или предгрозовой сумрак перед Страшным судом.</p><h4>Нарушение канона</h4><p>Вместо ангелов и звезды — тьма. Это не время суток, а состояние мира.</p><h4>Пророчество</h4><p>«Солнце превратится во тьму и луна в кровь» (Иоиль 2:31). Тёмное небо — прямой знак приближающегося дня Господня.</p>',
+   n:'Это не ночь перед рассветом — это затмение. Небо здесь выглядит как закрытый купол или потолок бездушной машины, отрезающий землю от надежды на спасение.'},
+ 4:{t:'Улика №04: Странные фигуры',s:'Скрытая угроза',
+   b:'<p>На периферии холста, среди руин, видны фигуры, которые исследователи не могут однозначно классифицировать: солдаты наёмной армии или демоны свиты, принявшие человеческий облик.</p><h4>Две интерпретации</h4><p>Одни видят в них римских солдат — предвестие будущих гонений на христиан. Другие — сущностей, сопровождающих волхва-Антихриста.</p><h4>Композиционная роль</h4><p>Они не участвуют в поклонении. Они наблюдают и ждут, создавая ощущение угрозы, нависающей над сценой.</p>',
+   n:'Показательно не само присутствие фигур, а абсолютное равнодушие фона. Мир продолжает пожирать сам себя в фоновом режиме, даже когда в его центре рождается Спаситель.'},
+ 5:{t:'Улика №05: Волхв в красном плаще',s:'Ключевой объект // аномалия подтверждена',crit:true,final:true,
+   b:'<p>Все предыдущие детали — жаба, башня, тёмное небо и фигуры в тени — сходятся в одной точке. Центральная фигура в багровом одеянии нарушает главный закон иконографии: он не преклоняет колени перед Младенцем. Его осанка пряма и властна, взгляд холоден, а протянутый сосуд напоминает не дар смирения, а печать договора.</p><h4>Аномалия</h4><p>Поза не выражает благоговения. Взгляд холодный, расчётливый. Рука, протягивающая дар, кажется жестом власти, а не дарения.</p><h4>Символизм цвета</h4><p>Красный плащ — цвет крови и царской власти. В средневековой символике он мог означать как мученичество, так и грех. Контекст картины склоняет чашу весов в сторону второго.</p><h4>Связь с теорией</h4><p>В Откровении Иоанна Богослова ложный пророк описывается как фигура, принимающая поклонение. Поза волхва перекликается с этим описанием.</p>',
+   n:'Вы собрали достаточно фрагментов, чтобы увидеть подмену. На этой картине запечатлено не поклонение Спасителю — перед нами момент, когда Князь мира сего лично явился оценить своего будущего противника. Теперь вы не можете «развидеть» это.'}
+};
+var LINKS=[[1,5],[2,3],[4,5]];
+var NEED=2,TOTAL=4;
+
+var MODALS={
+ intro:{t:'Справка о проекте',
+  b:'<p><strong>Интерактивное расследование картины</strong> Иеронима Босха «Поклонение волхвов» — цифровой проект, созданный в рамках курсовой работы по дисциплине «Разработка дизайна веб-приложений».</p><h4>Содержание архива</h4><p>Триптих с переключением внешней и внутренней стороны, режим «Рентген» с 4 кликабельными уликами и финальным объектом, досье на волхва с конфликтующими протоколами идентификации, четыре версии трактовки и итоговый вердикт наблюдателя.</p><h4>Основная гипотеза</h4><p>В традиционной сцене Рождества Босх зашифровал образ Антихриста. Жаба под ногами волхва, Вавилонская башня, тёмное небо — знаки, которые современники художника читали как предвестие конца света.</p><p>Финальная улика откроется после изучения <strong>2 из 4</strong> улик в режиме «Рентген».</p>'},
+ author:{t:'Досье №01: Иероним Босх',img:'images/босх.jpg',alt:'images/босх.png',art:'bosch',
+  b:'<p>Настоящее имя художника — Йерун Антонисзон ван Акен. Он родился около 1450 года в городе Хертогенбос, на юге Нидерландов. Фамилию «Босх» он взял позже — по названию родного города.</p><h4>Огонь, который изменил всё</h4><p>В 1463 году, когда Йеруну было около тринадцати лет, в Хертогенбосе случился страшный пожар. Город горел несколько дней — сгорели сотни домов, церкви, целые кварталы. Подросток стоял и смотрел, как пламя пожирает его мир. Позже искусствоведы будут находить в его картинах отголоски этого события: горящие города, руины, пепел, падающий с неба. Детство закончилось для него именно тогда, в тот день, когда небо стало красным.</p><h4>Собор Святого Иоанна</h4><p>В центре Хертогенбоса возвышается готический собор Святого Иоанна. Собор украшен сотнями каменных скульптур, и многие из них по-настоящему жуткие: химеры, демоны, сцены грехов, странные животные с человеческими лицами. Именно здесь, среди этих каменных кошмаров, формировался визуальный язык будущего художника.</p><h4>Братство Богоматери</h4><p>Взрослым Босх вступил в Братство Богоматери — религиозное объединение при соборе. Братство занималось благотворительностью, устраивало театральные представления, заказывало художественные работы. Босх был уважаемым членом братства и выполнял для него заказы.</p><h4>Посвящение в алхимию</h4><p>По легенде, Босх был посвящён в тайны алхимии и верил, что только через неё можно спастись и обрести бессмертие. Алхимия для него была не просто наукой о превращении металлов в золото — это был путь духовной трансформации.</p><div class="alchemy-stages"><h4>Философский камень и эликсир бессмертия</h4><p>Чтобы создать философский камень, алхимику требовалось:</p><p><span class="g">Сырьё:</span> смешать в идеальных пропорциях три очищенных начала — ртуть (дух), серу (душу) и соль (тело).</p><p><span class="g">Оборудование:</span> запаять смесь в стеклянную колбу (философское яйцо) и месяцами греть на ровном огне в специальной печи (атаноре).</p><p><span class="g">4 стадии по цветам:</span></p><ol><li><span class="stage-name">Чёрный (Нигредо)</span> — распад, разложение старого.</li><li><span class="stage-name">Белый (Альбедо)</span> — очищение, отбеливание.</li><li><span class="stage-name">Жёлтый (Цитринитас)</span> — созревание, пожелтение.</li><li><span class="stage-name">Красный (Рубедо)</span> — готовый камень, завершение.</li></ol><p><span class="g">Условия:</span> чистые помыслы самого алхимика, молитвы и удачное расположение звёзд.</p><p>В итоге получался тяжёлый красный порошок или кристалл, крупица которого в вине превращалась в эликсир жизни, а при контакте с металлами превращала их в золото.</p></div><h4>Тёмные автопортреты</h4><p>Босх не был святым — и он это знал. Исследователи считают, что художник изображал сам себя в не самых лучших образах на своих картинах. Он не скрывал своей греховности — наоборот, показывал её, как будто говорил: «Я тоже часть этого мира. Я тоже грешник. Но я пытаюсь быть лучше». Его картины — не морализаторство, а исповедь.</p><h4>Жизнь и творчество</h4><p>Босх прожил всю жизнь в родном городе. Был женат на Алиде ван де Мервене — женщине из богатой семьи, что дало ему финансовую независимость. При жизни он был известен и уважаем: его картины собирали коллекционеры, в том числе представители высшей знати.</p><h4>Загадочная смерть</h4><p>Босх умер 9 августа 1516 года. По легенде, после его похорон в могиле был найден странный камень, по форме и свойствам напоминающий философский камень алхимиков. Может быть, Босх не умер. Может быть, он нашёл свой камень. Может быть, он всё ещё где-то там, наблюдает за нами из темноты своих картин.</p><h4>Наследие</h4><p>Босх повлиял на Брейгеля, сюрреалистов — Дали, Макса Эрнста, современных художников. Его называют «первым сюрреалистом», хотя он жил за четыреста лет до этого движения.</p>'},
+ painting:{t:'Досье №02: Поклонение волхвов',img:'images/картина.jpg',alt:'images/картина.png|images/центр.jpg',art:'adoration',
+  b:'<p><strong style="color:var(--accent)">Дата создания:</strong> ок. 1475 года</p><p><strong style="color:var(--accent)">Техника:</strong> масло на дубовой доске</p><p><strong style="color:var(--accent)">Размеры:</strong> 72 × 97 см (центральная панель)</p><p><strong style="color:var(--accent)">Местонахождение:</strong> Метрополитен-музей, Нью-Йорк</p><h4>Кто такие волхвы?</h4><p>Волхвы (или маги) — мудрецы с Востока, которые, согласно Евангелию от Матфея, пришли поклониться новорождённому Иисусу Христу. Они были астрономами или астрологами, которые увидели на небе новую звезду и поняли, что родился царь иудейский.</p><p>Традиционно волхвов трое — по числу даров: <strong style="color:var(--gold)">золото</strong> (символ царственности), <strong style="color:var(--gold)">ладан</strong> (символ божественности) и <strong style="color:var(--gold)">мирра</strong> (символ смертности, благоухание для погребения). Их имена в традиции — Каспар, Мельхиор и Валтасар. Они представляют три возраста человека и три континента: Европу, Азию, Африку.</p><p>Волхвы — первые язычники, признавшие божественность Христа. Их поклонение символизирует, что спасение предназначено всем народам мира.</p><h4>Сюжет картины</h4><p>Традиционная сцена: три волхва пришли поклониться младенцу и принесли дары. Но Босх превращает знакомый сюжет в нечто тревожное. На заднем плане — разрушенные здания, тёмное небо, странные фигуры. Мария выглядит не радостной, а напуганной.</p><h4>Отсылки к Откровению</h4><p>Картина насыщена аллюзиями, отсылающими не к Рождеству, а к концу времён: падение Вавилона, тьма, застилающая солнце, нечистые духи «подобно жабам». Рождество и Голгофа на этом холсте происходят в одну и ту же секунду.</p><h4>Теория об Антихристе</h4><p>Некоторые исследователи считают, что волхв в красном плаще — не даритель, а предвестник конца света. Эта теория спорна, но она делает картину ещё более интригующей.</p>'},
+ patrons:{t:'Досье №03: Меценаты и заказчики',img:'images/филипп.jpg',alt:'images/меценаты.jpg',art:'philip',
+  b:'<h4>Кто покупал картины Босха?</h4><p>Основными заказчиками были богатые купцы, герцоги и представители духовенства Нидерландов и Испании. Их биографии часто рассказывают больше, чем любые комментарии к картинам.</p><h4>Филипп II Испанский</h4><p>Король, при котором инквизиция достигла своего апогея. При нём тысячи людей были сожжены за ересь, Нидерланды утопали в крови восстания. При этом он собрал крупнейшую в мире коллекцию работ Босха и, по свидетельствам современников, подолгу смотрел на них в одиночестве.</p><h4>Энгельберт II Нассауский</h4><p>Военный командир, участник многочисленных войн. Он владел землями, на которых гибли тысячи людей, и при этом заказывал религиозные картины.</p><h4>Братство Богоматери</h4><p>Религиозное объединение, членом которого был сам Босх. Формально — благочестивое общество. Фактически — влиятельная организация с политическими связями, контролировавшая значительные средства.</p><h4>Парадокс меценатства</h4><p>Многие покупатели картин Босха были людьми, чья совесть была нечиста. Они зарабатывали на торговле, ростовщичестве, иногда — на войне. Но при этом искренне верили в Бога и боялись ада. Покупка религиозной картины была способом напомнить себе о грехе и необходимости спасения.</p><h4>Ирония истории</h4><p>Люди, которые пытались купить себе спасение через искусство, в итоге спасли само искусство. Без их денег картины Босха не дошли бы до нас. Их грехи финансировали гениальность.</p>'},
+ context:{t:'Досье №04: Эпоха страха и веры',img:'images/чума.jpg',alt:'images/пляска.png|images/эпоха.jpg',art:'plague',
+  b:'<h4>Мир конца XV века</h4><p>Чтобы понять картины Босха, нужно понять, в каком мире он жил. Представьте: вы просыпаетесь утром и не знаете, будете ли живы к вечеру. Не от войны, не от голода — от невидимой болезни, которая приходит без предупреждения. Никто не защищён.</p><h4>Чёрная смерть не ушла</h4><p>Чума 1347–1351 годов убила треть населения Европы. Но эпидемии возвращались снова и снова, как приливы. В 1490-х годах Нидерланды охватила новая волна. Медицина была бессильна. Оставалась только молитва и страх божьей кары.</p><h4>Голод и пожары</h4><p>Неурожаи следовали один за другим. Деревни горели дотла от случайной искры. Люди видели в этом знаки конца света: каждое несчастье — послание свыше, каждое страдание — наказание за грехи.</p><h4>Проповеди Савонаролы</h4><p>В 1490-х годах монах Джироламо Савонарола проповедовал в Флоренции, предсказывая апокалипсис. Тысячи сжигали свои вещи, книги, картины на «костре тщеславия». В Нидерландах тоже было напряжённо: любой странный символ мог быть истолкован как признак дьявольского влияния.</p><h4>Страх Антихриста</h4><p>Рубеж XV–XVI веков многие считали временем прихода Антихриста. Люди искали его признаки повсюду — в болезнях, войнах, странных людях. Каждая катастрофа — знаком приближающегося конца.</p><h4>Почему верили в картины Босха?</h4><p>Когда Босх рисовал демонов и адские муки, люди не видели в этом фантазию. Они видели отражение реальности. Ад не был где-то там, после смерти. Он был здесь, сейчас. Картины Босха говорили на языке их страхов.</p>'}
+};
+
+var VERDICTS={
+ antichrist:{flag:'Версия: Антихрист // дело закрыто',line:'Апокалипсис неизбежен. Человек сам виноват в своём конце.',sys:'[ ВЕРДИКТ: КОНЕЦ СВЕТА НЕИЗБЕЖЕН // АРХИВ ЗАПЕЧАТАН ]'},
+ alchemy:{flag:'Версия: Алхимия // дело закрыто',line:'Стадия нигредо завершена. Трансформация началась.',sys:'[ ВЕРДИКТ: НИГРЕДО ЗАВЕРШЕНО // ТРАНСФОРМАЦИЯ НАЧАЛАСЬ ]'},
+ redemption:{flag:'Версия: Искупление // дело закрыто',line:'Иллюзия порядка сохранена. Но надолго ли?',sys:'[ ВЕРДИКТ: ИЛЛЮЗИЯ ПОРЯДКА СОХРАНЕНА // ДЕЛО ЗАКРЫТО ]'},
+ politics:{flag:'Версия: Политика // дело закрыто',line:'Вина возложена на власть. Но власть — это тоже мы.',sys:'[ ВЕРДИКТ: ВИНА ВОЗЛОЖЕНА НА ВЛАСТЬ // ПРОТОКОЛ ПЕРЕДАН В АРХИВ ]'}
+};
+
+/* ================= STATE ================= */
+var S={page:'home',side:'inner',xray:false,seen:{},seenCount:0,unlocked:false,finalSeen:false,
+  dossier:false,versions:{},versionCount:0,politicsAlerted:false,verdict:null,alertPending:false,t0:Date.now()};
+
+/* ================= TOAST ================= */
+function toast(msg,kind){
+  var t=document.createElement('div');
+  t.className='toast'+(kind?' '+kind:'');
+  t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(function(){t.style.transition='opacity .45s';t.style.opacity='0';setTimeout(function(){t.remove();},460);},3400);
+}
+
+/* ================= NAV ================= */
+function showPage(id){
+  S.page=id;
+  $$('.page').forEach(function(p){p.classList.remove('active');});
+  var pg=$('page-'+id); if(pg)pg.classList.add('active');
+  $$('.nav-link').forEach(function(a){a.classList.toggle('active',a.dataset.page===id);});
+  window.scrollTo({top:0,behavior:'smooth'});
+  Sound.click();
+  if(id==='painting')setTimeout(drawThreads,450);
+}
+$$('[data-page]').forEach(function(a){
+  a.addEventListener('click',function(e){e.preventDefault();showPage(a.dataset.page);});
+});
+$('startBtn').addEventListener('click',function(){
+  toast('[ ДОСТУП РАЗРЕШЁН // СЕССИЯ НАБЛЮДАТЕЛЯ ЗАПИСЫВАЕТСЯ ]','xr');
+  showPage('painting');
+});
+
+/* ================= TRIPTYCH SIDES ================= */
+function setSide(side){
+  if(S.xray)return;
+  S.side=side;
+  var inner=side==='inner';
+  $('sideInner').classList.toggle('on',inner);
+  $('sideOuter').classList.toggle('on',!inner);
+  $('btnInner').classList.toggle('active',inner);
+  $('btnOuter').classList.toggle('active',!inner);
+  $('btnInner').setAttribute('aria-pressed',String(inner));
+  $('btnOuter').setAttribute('aria-pressed',String(!inner));
+  $('roSide').textContent=inner?'ВНУТРЕННЯЯ':'ВНЕШНЯЯ (ГРИЗАЙЛЬ)';
+  Sound.click();
+}
+$('btnInner').addEventListener('click',function(){setSide('inner');});
+$('btnOuter').addEventListener('click',function(){setSide('outer');});
+
+/* ================= XRAY ================= */
+function setXray(v){
+  S.xray=v;
+  $('xraySwitch').classList.toggle('on',v);
+  $('xraySwitch').setAttribute('aria-checked',String(v));
+  $('xrayWrap').classList.toggle('active',v);
+  $('xrayLayer').classList.toggle('on',v);
+  $('canvas').classList.toggle('xr',v);
+  $('controls').classList.toggle('xray',v);
+  $('sideSwitch').classList.toggle('disabled',v);
+  $('roMode').textContent=v?'РЕНТГЕН // СЛОЙ 4':'ОПТИЧЕСКИЙ';
+  if(v){Sound.scan();drawThreads();}
+  else{$('lens').classList.remove('live');}
+  refreshStatus();
+}
+$('xraySwitch').addEventListener('click',function(){
+  setXray(!S.xray);
+  if(S.xray)toast('[ РЕЖИМ РЕНТГЕНА АКТИВИРОВАН ] // внешний слой благочестия снят','xr');
+  else if(S.seenCount>0)toast('[ ВНИМАНИЕ ] // возврат к оптике не отменяет обнаруженных символов');
+});
+$('xraySwitch').addEventListener('keydown',function(e){
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();this.click();}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){closeModal();closeAlert();}
+  if((e.key==='x'||e.key==='X'||e.key==='ч'||e.key==='Ч')&&!/input|textarea/i.test(e.target.tagName)&&S.page==='painting'){
+    $('xraySwitch').click();
+  }
+});
+
+/* ================= LENS + READOUT ================= */
+var canvas=$('canvas');
+canvas.addEventListener('pointermove',function(e){
+  var r=canvas.getBoundingClientRect();
+  var x=e.clientX-r.left,y=e.clientY-r.top;
+  $('roXY').textContent=(x/r.width*100).toFixed(1)+' / '+(y/r.height*100).toFixed(1);
+  if(S.xray){
+    var half=window.innerWidth<620?52:66;
+    $('lens').style.left=(x-half)+'px';
+    $('lens').style.top=(y-half)+'px';
+    $('lens').classList.add('live');
+  }
+});
+canvas.addEventListener('pointerleave',function(){
+  $('lens').classList.remove('live');
+  $('roXY').textContent='— / —';
+});
+
+/* ================= THREADS ================= */
+function drawThreads(){
+  var svg=$('threads');
+  svg.innerHTML='';
+  if(!S.xray)return;
+  var r=canvas.getBoundingClientRect();
+  if(!r.width)return;
+  svg.setAttribute('viewBox','0 0 '+r.width+' '+r.height);
+  function pos(id){
+    var el=canvas.querySelector('.clue-point[data-clue="'+id+'"]');
+    if(!el)return null;
+    var b=el.getBoundingClientRect();
+    return{x:b.left+b.width/2-r.left,y:b.top+b.height/2-r.top};
+  }
+  function line(a,b,gold){
+    var l=document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',a.x);l.setAttribute('y1',a.y);
+    l.setAttribute('x2',b.x);l.setAttribute('y2',b.y);
+    if(gold)l.setAttribute('class','gold');
+    svg.appendChild(l);
+  }
+  LINKS.forEach(function(p){
+    var okA=S.seen[p[0]],okB=p[1]===5?S.unlocked:S.seen[p[1]];
+    if(okA&&okB){var a=pos(p[0]),b=pos(p[1]);if(a&&b)line(a,b,false);}
+  });
+  if(S.unlocked){
+    var c=pos(5);
+    if(c)Object.keys(S.seen).forEach(function(id){var a=pos(id);if(a)line(a,c,true);});
+  }
+}
+window.addEventListener('resize',function(){if(S.xray)drawThreads();});
+
+/* ================= MODAL ================= */
+function openModal(html){
+  $('modalBody').innerHTML=html;
+  $('modal').classList.add('on');
+  document.body.style.overflow='hidden';
+  hydrate($('modalBody'));
+  Sound.open();
+  $('modalClose').focus();
+}
+function closeModal(){
+  var was=$('modal').classList.contains('on');
+  $('modal').classList.remove('on');
+  if(!$('alertModal').classList.contains('on'))document.body.style.overflow='';
+  if(was&&S.alertPending){S.alertPending=false;setTimeout(fireUnlockAlert,220);}
+}
+$('modalClose').addEventListener('click',function(){Sound.click();closeModal();});
+$('modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+function openInfo(key){
+  var d=MODALS[key]; if(!d)return;
+  var img=d.img?'<div class="m-image"><img src="'+d.img+'" alt="" data-alt="'+(d.alt||'')+'" data-art="'+d.art+'"></div>':'';
+  openModal('<h3>'+d.t+'</h3>'+img+d.b);
+}
+$$('[data-modal]').forEach(function(b){
+  b.addEventListener('click',function(){openInfo(b.dataset.modal);});
+});
+
+function openClue(id){
+  if(id===5&&!S.unlocked){
+    toast('[ ДОСТУП ЗАКРЫТ ] // изучите '+NEED+' из '+TOTAL+' улик');
+    Sound.click();return;
+  }
+  var d=CLUES[id]; if(!d)return;
+  var html='<h3>'+d.t+'</h3><div class="m-status'+(d.crit?' crit':'')+'">Статус: '+d.s+'</div>'+d.b+'<div class="note">'+d.n+'</div>';
+  if(id===5)html+='<div class="m-actions"><button class="btn" id="goDossier">Открыть полное досье</button></div>';
+  openModal(html);
+  if(id===5){
+    unlockDossier();
+    $('goDossier').addEventListener('click',function(){
+      closeModal();showPage('dossier');
+    });
+  }
+  if(id<=TOTAL&&!S.seen[id]){
+    S.seen[id]=true;S.seenCount++;
+    if(S.seenCount>=NEED&&!S.unlocked){S.unlocked=true;S.alertPending=true;}
+    refresh();
+  }
+}
+$$('.clue-point').forEach(function(p){
+  p.addEventListener('click',function(){openClue(parseInt(p.dataset.clue,10));});
+});
+$$('.leg').forEach(function(l){
+  l.addEventListener('click',function(){openClue(parseInt(l.dataset.clue,10));});
+});
+$$('[data-clue-link]').forEach(function(l){
+  l.addEventListener('click',function(){
+    var id=parseInt(l.dataset.clueLink,10);
+    if(id===5&&!S.unlocked){toast('[ ДОСТУП ЗАКРЫТ ] // изучите '+NEED+' улики, чтобы снять блокировку');Sound.click();return;}
+    if(!S.xray)setXray(true);
+    openClue(id);
+  });
+});
+$$('[data-frag]').forEach(function(g){
+  g.addEventListener('click',function(){
+    var id=parseInt(g.dataset.frag,10);
+    showPage('painting');
+    if(!S.xray)setXray(true);
+    if(id>0)setTimeout(function(){openClue(id);},350);
+    else toast('[ ФРАГМЕНТ СОХРАНЁН В АРХИВЕ ] // изучите улики на холсте','gold');
+  });
+});
+
+/* ================= ALERT ================= */
+var alertAction=null;
+function showAlert(head,body,label,fn){
+  $('alertHead').textContent=head;
+  $('alertBody').innerHTML=body;
+  $('alertBtn').textContent=label;
+  alertAction=fn||null;
+  $('alertModal').classList.add('on');
+  document.body.style.overflow='hidden';
+  Sound.alarm();
+  setTimeout(function(){$('alertBtn').focus();},60);
+}
+function closeAlert(){
+  $('alertModal').classList.remove('on');
+  if(!$('modal').classList.contains('on'))document.body.style.overflow='';
+}
+$('alertBtn').addEventListener('click',function(){
+  var f=alertAction;closeAlert();if(f)f();
+});
+$('alertModal').addEventListener('click',function(e){if(e.target===this)closeAlert();});
+
+function fireUnlockAlert(){
+  Sound.unlock();
+  showAlert('[ ВНИМАНИЕ // ПРОТОКОЛ НАРУШЕН ]',
+    '<h3 style="border:0;padding:0;margin-bottom:.9rem">Доступ к улике №05 открыт</h3>'+
+    '<p>Порог критического понимания достигнут ('+NEED+' / '+TOTAL+'). Подмалёвок больше не скрывает истинную композицию холста.</p>'+
+    '<p class="warn">Предупреждение архива: дальнейшее изучение объекта «Волхв в красном плаще» необратимо изменит вашу интерпретацию всей картины.</p>',
+    'Открыть файл FRG-001',function(){openClue(5);});
+  toast('[ СЛОЙ ШИФРОВАНИЯ СНЯТ ] // объект №05 разблокирован','gold');
+}
+
+/* ================= DOSSIER ================= */
+function unlockDossier(){
+  if(S.dossier)return;
+  S.dossier=true;S.finalSeen=true;
+  $('dossierGate').classList.add('hidden');
+  $('dossierBody').classList.remove('hidden');
+  $('navDossier').classList.remove('locked');
+  hydrate($('dossierBody'));
+  toast('[ ДОСЬЕ FRG-001 РАЗБЛОКИРОВАНО ] // доступ уровня ОМЕГА','gold');
+}
+var FIX={
+ pilgrim:'Благородный владыка Востока. Богатый дар в руках, золотая корона у ног, смиренное участие в великом чуде Рождества.',
+ inquisitor:'Носитель заразы. Язва на ноге, жаба у края одежды, тень, падающая в сторону Младенца. Дар в его руках напоминает сосуд с ядом.'
+};
+function setView(v){
+  var p=v==='pilgrim';
+  $('viewPilgrim').classList.toggle('active',p);
+  $('viewInquisitor').classList.toggle('active',!p);
+  $('viewPilgrim').setAttribute('aria-pressed',String(p));
+  $('viewInquisitor').setAttribute('aria-pressed',String(!p));
+  $('fixationText').textContent=FIX[v];
+  $('fixation').classList.toggle('hot',!p);
+  $('dosImg').classList.toggle('inquisitor',!p);
+  Sound.click();
+}
+$('viewPilgrim').addEventListener('click',function(){setView('pilgrim');});
+$('viewInquisitor').addEventListener('click',function(){setView('inquisitor');});
+$('revealBtn').addEventListener('click',function(){
+  var t=$('transcript');
+  if(t.classList.contains('hidden')){
+    t.classList.remove('hidden');
+    this.textContent='[ Скрыть реконструкцию мотива ]';
+    Sound.open();
+    toast('[ АУДИО-ТРАНСКРИПЦИЯ ВОССТАНОВЛЕНА ] // слой №4','gold');
+  }else{
+    t.classList.add('hidden');
+    this.textContent='[ Открыть скрытый файл: реконструкция мотива ]';
+    Sound.click();
+  }
+});
+$('toVerdictBtn').addEventListener('click',function(){showPage('verdict');});
+
+/* ================= VERSIONS ================= */
+function switchVersion(v,btn){
+  if(v==='politics'&&S.versionCount<3){
+    toast('[ СЛОЙ ШИФРОВАНИЯ АКТИВЕН ] // изучите три основные версии');
+    Sound.click();return;
+  }
+  $$('.version-tab').forEach(function(t){t.classList.remove('active');});
+  btn.classList.add('active');
+  $$('.version-content').forEach(function(c){c.classList.remove('active');});
+  $('version-'+v).classList.add('active');
+  if(v!=='politics'&&!S.versions[v]){
+    S.versions[v]=true;S.versionCount++;
+    refreshVersions();
+  }
+  Sound.click();
+}
+$$('.version-tab').forEach(function(t){
+  t.addEventListener('click',function(){switchVersion(t.dataset.version,t);});
+});
+function refreshVersions(){
+  $('versionCount').textContent=S.versionCount;
+  var done=S.versionCount>=3;
+  $('versionProgress').classList.toggle('done',done);
+  $('politicsTab').classList.toggle('locked',!done);
+  $('politicsTab').classList.toggle('unlocked',done);
+  $('versionNav').classList.toggle('hidden',!done);
+  if(done){
+    $('versionProgress').innerHTML='ВСЕ ВЕРСИИ ИЗУЧЕНЫ // <b>СЕКРЕТНАЯ ВЕРСИЯ РАЗБЛОКИРОВАНА</b>';
+    if(!S.politicsAlerted){
+      S.politicsAlerted=true;
+      setTimeout(function(){
+        showAlert('[ СЛОЙ ШИФРОВАНИЯ СНЯТ // ВЕРСИЯ №04 ДОСТУПНА ]',
+          '<p>Религия, алхимия и пророчества были лишь ширмой. Открыт скрытый протокол: реальный ад происходил за пределами рамы.</p>',
+          'Открыть версию',function(){switchVersion('politics',$('politicsTab'));});
+      },400);
+    }
+  }
+}
+$('versionsToVerdict').addEventListener('click',function(){showPage('verdict');});
+
+/* ================= VERDICT ================= */
+$$('.v-btn').forEach(function(b){
+  b.addEventListener('click',function(){
+    $$('.v-btn').forEach(function(x){x.classList.remove('selected');});
+    b.classList.add('selected');
+    var v=VERDICTS[b.dataset.verdict];
+    S.verdict=b.dataset.verdict;
+    $('flagText').textContent=v.flag;
+    $('verdictFlag').classList.remove('hidden');
+    $('finalLine').textContent=v.line;
+    var sys=$('sysLine');
+    sys.textContent=v.sys;
+    sys.classList.add('gold');
+    Sound.unlock();
+    showAlert('[ ВЕРДИКТ ПРИНЯТ ]',
+      '<p>Ваш ответ зафиксирован в архиве №0477.</p><p class="warn">'+v.flag.toUpperCase()+'</p><p>Дело закрыто. Наблюдатель освобождён от протокола.</p>',
+      'Принять',null);
+  });
+});
+var LATIN='«Quoniam venit dies magnus irae ipsorum: et quis poterit stare?»';
+$('latin').addEventListener('mouseenter',function(){
+  this.classList.add('glitch');
+  $('latinText').textContent='«Ибо пришёл день вашего суда, и вам негде укрыться»';
+  var self=this;
+  setTimeout(function(){self.classList.remove('glitch');},320);
+});
+$('latin').addEventListener('mouseleave',function(){$('latinText').textContent=LATIN;});
+
+/* ================= REFRESH ================= */
+function refreshStatus(){
+  var n=S.seenCount,t=$('statusTitle'),x=$('statusText'),bar=$('statusbar');
+  bar.classList.remove('warn','done');
+  if(S.unlocked){
+    bar.classList.add('done');
+    t.textContent='КРИТИЧЕСКИЙ СДВИГ';
+    x.textContent='объект №05 идентифицирован. Иллюзия благочестивого сюжета разрушена — откройте досье.';
+  }else if(!S.xray&&n===0){
+    t.textContent='ПЕРВИЧНЫЙ ОСМОТР';
+    x.textContent='включите рентген, чтобы увидеть скрытые улики';
+  }else if(n===0){
+    t.textContent='СКАНИРОВАНИЕ';
+    x.textContent='подмалёвок проявлен. Выберите точку на центральной створке.';
+  }else{
+    bar.classList.add('warn');
+    t.textContent='КРИТИЧЕСКИЙ ПОРОГ';
+    x.textContent='осталась одна деталь до снятия блокировки с центральной фигуры.';
+  }
+}
+function refresh(){
+  $('viewedCount').textContent=S.seenCount;
+  $$('.clue-point').forEach(function(p){
+    var id=parseInt(p.dataset.clue,10);
+    p.classList.remove('viewed','locked','final');
+    if(id<=TOTAL){if(S.seen[id])p.classList.add('viewed');}
+    else{
+      p.classList.add(S.unlocked?'final':'locked');
+      p.setAttribute('aria-label',S.unlocked?'Улика 5: Волхв в красном плаще':'Улика 5 заблокирована');
+    }
+  });
+  $$('.leg').forEach(function(l){
+    var id=parseInt(l.dataset.clue,10);
+    l.classList.remove('viewed','locked','final');
+    if(id<=TOTAL){if(S.seen[id])l.classList.add('viewed');}
+    else{
+      l.classList.add(S.unlocked?'final':'locked');
+      l.querySelector('.n').textContent=S.unlocked?'УЛИКА №05 // РАЗБЛОКИРОВАНО':'УЛИКА №05 // ЗАБЛОКИРОВАНО';
+    }
+  });
+  $('controls').classList.toggle('crit',S.unlocked);
+  refreshStatus();
+  if(S.xray)drawThreads();
+}
+
+/* ================= RESET ================= */
+$('resetBtn').addEventListener('click',function(){
+  S.seen={};S.seenCount=0;S.unlocked=false;S.finalSeen=false;S.dossier=false;
+  S.versions={};S.versionCount=0;S.politicsAlerted=false;S.verdict=null;S.alertPending=false;S.t0=Date.now();
+  $('dossierGate').classList.remove('hidden');
+  $('dossierBody').classList.add('hidden');
+  $('navDossier').classList.add('locked');
+  $('transcript').classList.add('hidden');
+  $('revealBtn').textContent='[ Открыть скрытый файл: реконструкция мотива ]';
+  setView('pilgrim');
+  $('verdictFlag').classList.add('hidden');
+  $('finalLine').textContent='Дело не закрыто. Расследование продолжается.';
+  $$('.v-btn').forEach(function(x){x.classList.remove('selected');});
+  var sys=$('sysLine');sys.textContent='[ СИСТЕМА РАБОТАЕТ В ШТАТНОМ РЕЖИМЕ ]';sys.classList.remove('gold');
+  $$('.version-tab').forEach(function(t,i){t.classList.toggle('active',i===0);});
+  $$('.version-content').forEach(function(c,i){c.classList.toggle('active',i===0);});
+  $('versionProgress').classList.remove('done');
+  $('versionProgress').innerHTML='ИЗУЧЕНО ВЕРСИЙ: <b id="versionCount">0</b> / <b>3</b> // изучите три основные версии, чтобы разблокировать секретную';
+  $('politicsTab').classList.add('locked');
+  $('politicsTab').classList.remove('unlocked');
+  $('versionNav').classList.add('hidden');
+  setXray(false);
+  S.side='inner';
+  $('sideInner').classList.add('on');
+  $('sideOuter').classList.remove('on');
+  $('btnInner').classList.add('active');
+  $('btnOuter').classList.remove('active');
+  $('roSide').textContent='ВНУТРЕННЯЯ';
+  refresh();
+  Sound.click();
+  toast('[ ПРОТОКОЛ СБРОШЕН ] // сессия наблюдателя начата заново');
+});
+
+/* ================= SCROLL / REVEAL / TIMER ================= */
+window.addEventListener('scroll',function(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  $('progressBar').style.width=(h>0?(window.scrollY/h*100):0)+'%';
+  $('upBtn').classList.toggle('on',window.scrollY>420);
+},{passive:true});
+$('upBtn').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});Sound.click();});
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.1});
+$$('.reveal').forEach(function(el){io.observe(el);});
+setInterval(function(){
+  var s=Math.floor((Date.now()-S.t0)/1000);
+  $('roTime').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  var now=new Date();
+  $('curYear').textContent=now.getFullYear();
+  $('curTime').textContent=now.toLocaleDateString('ru-RU')+' '+now.toLocaleTimeString('ru-RU');
+},1000);
+
+/* ================= EASTER EGGS ================= */
+var baseTitle=document.title,away=0;
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden){away=Date.now();document.title='⚠ АРХИВ №0477 // ОНИ СМОТРЯТ С ХОЛСТА';}
+  else{
+    document.title=baseTitle;
+    var d=Math.round((Date.now()-away)/1000);
+    if(away&&d>5&&S.finalSeen)toast('[ АРХИВ №0477 ] // вы отвернулись на '+d+' с. Положение фигур могло измениться.');
+    away=0;
+  }
+});
+document.addEventListener('copy',function(e){
+  var sel=window.getSelection();
+  if(!sel||!sel.anchorNode)return;
+  var node=sel.anchorNode.nodeType===1?sel.anchorNode:sel.anchorNode.parentNode;
+  var inZone=node&&node.closest&&(node.closest('#version-antichrist')||node.closest('#page-verdict'));
+  var text=sel.toString();
+  if(inZone&&text.length>50&&e.clipboardData){
+    e.clipboardData.setData('text',text+'\n\n— [Источник: Архив №0477 // ОН ВИДИТ, ЧТО ВЫ ЭТО КОПИРУЕТЕ]');
+    e.preventDefault();
+  }
+});
+console.log('%c=========================================','color:#D91414;font-weight:bold');
+console.log('%c АРХИВ №0477 // ДОСТУП К ИСХОДНОМУ КОДУ','color:#D91414;font-weight:bold');
+console.log('%c=========================================','color:#D91414;font-weight:bold');
+console.log('%cВы заглянули за холст. Но подмалёвок скрывает не краску, а того, кто смотрит на вас с экрана.','color:#9C9C9C');
+console.log('%cЗакройте консоль и вернитесь к Волхву.','color:#C9A227;font-weight:bold');
+
+/* ================= INIT ================= */
+refresh();
+})();
+</script>
+</body>
+</html>
