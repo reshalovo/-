@@ -2371,6 +2371,10 @@ footer::before {
 .side-btn.active{background:var(--accent);color:#0b0b0b}
 .side-btn:hover:not(.active){background:rgba(139,0,0,.32);color:var(--text)}
 .painting-xray img{filter:none!important}
+.xray-active .clue-point {
+opacity: 1;
+pointer-events: auto;
+}
 </style>
 </head>
 <body>
@@ -2669,53 +2673,53 @@ footer::before {
         <svg class="connections-svg" id="connectionsSvg"></svg>
         <div class="magnifier" id="magnifier"></div>
 
-        <div class="clue-point" data-clue="1" style="top:78%;left:44%">1</div>
-        <div class="clue-point" data-clue="2" style="top:34%;left:33%">2</div>
-        <div class="clue-point" data-clue="3" style="top:8%;left:58%">3</div>
-        <div class="clue-point" data-clue="4" style="top:54%;left:37%">4</div>
-        <div class="clue-point" data-clue="5" style="top:44%;left:66%">5</div>
-        <div class="clue-point" data-clue="6" style="top:64%;left:43%">6</div>
-        <div class="clue-point" data-clue="7" style="top:40%;left:55%">7</div>
-        <div class="clue-point" data-clue="8" style="top:24%;left:62%">8</div>
-        <div class="clue-point" data-clue="9" style="top:58%;left:78%">9</div>
-        <div class="clue-point" data-clue="10" style="top:18%;left:66%">10</div>
-        <div class="clue-point" data-clue="11" style="top:32%;left:68%">11</div>
-        <div class="clue-point" data-clue="12" style="top:26%;left:47%">12</div>
-        <div class="clue-point" data-clue="13" style="top:30%;left:80%">13</div>
-        <div class="clue-point" data-clue="14" style="top:74%;left:30%">14</div>
-        <div class="clue-point" data-clue="15" style="top:76%;left:40%">15</div>
-        <div class="clue-point" data-clue="16" style="top:16%;left:38%">16</div>
-        <div class="clue-point" data-clue="17" style="top:22%;left:31%">17</div>
-        <div class="clue-point" data-clue="18" style="top:6%;left:45%">18</div>
-        <div class="clue-point" data-clue="19" style="top:68%;left:33%">19</div>
-        <div class="clue-point" data-clue="20" style="top:56%;left:64%">20</div>
-        <div class="clue-point" data-clue="21" style="top:66%;left:68%">21</div>
-        <div class="clue-point" data-clue="22" style="top:50%;left:50%">22</div>
-        <div class="clue-point" data-clue="23" style="top:70%;left:88%">23</div>
-        <div class="clue-point" data-clue="24" style="top:72%;left:47%">24</div>
-        <div class="clue-point" data-clue="25" style="top:48%;left:60%">25</div>
-        <div class="clue-point" data-clue="26" style="top:34%;left:48%">26</div>
-        <div class="clue-point" data-clue="27" style="top:44%;left:30%">27</div>
-        <div class="clue-point" data-clue="28" style="top:84%;left:66%">28</div>
-        <div class="clue-point" data-clue="29" style="top:62%;left:55%">29</div>
-        <div class="clue-point" data-clue="30" style="top:50%;left:14%">30</div>
-        <div class="clue-point locked" data-clue="31" id="finalClue" style="top:58%;left:47%">31</div>
-        <div class="clue-point" data-clue="32" style="top:18%;left:78%">32</div>
-        <div class="clue-point" data-clue="33" style="top:10%;left:72%">33</div>
-        <div class="clue-point" data-clue="34" style="top:13%;left:70%">34</div>
-        <div class="clue-point" data-clue="35" style="top:16%;left:82%">35</div>
-        <div class="clue-point" data-clue="36" style="top:72%;left:18%">36</div>
-        <div class="clue-point" data-clue="37" style="top:75%;left:22%">37</div>
-        <div class="clue-point" data-clue="38" style="top:82%;left:28%">38</div>
-        <div class="clue-point" data-clue="39" style="top:42%;left:50%">39</div>
-        <div class="clue-point" data-clue="40" style="top:22%;left:50%">40</div>
-        <div class="clue-point" data-clue="41" style="top:32%;left:45%">41</div>
-        <div class="clue-point" data-clue="42" style="top:52%;left:38%">42</div>
-        <div class="clue-point" data-clue="43" style="top:28%;left:42%">43</div>
-        <div class="clue-point" data-clue="44" style="top:48%;left:55%">44</div>
-        <div class="clue-point" data-clue="45" style="top:58%;left:50%">45</div>
-        <div class="clue-point" data-clue="46" style="top:50%;left:60%">46</div>
-        <div class="clue-point" data-clue="47" style="top:20%;left:65%">47</div>
+        <div class="clue-point inner-clue" data-clue="1" style="top:78%;left:44%">1</div>
+        <div class="clue-point inner-clue" data-clue="2" style="top:34%;left:33%">2</div>
+        <div class="clue-point inner-clue" data-clue="3" style="top:8%;left:58%">3</div>
+        <div class="clue-point inner-clue" data-clue="4" style="top:54%;left:37%">4</div>
+        <div class="clue-point inner-clue" data-clue="5" style="top:44%;left:66%">5</div>
+        <div class="clue-point inner-clue" data-clue="6" style="top:64%;left:43%">6</div>
+        <div class="clue-point inner-clue" data-clue="7" style="top:40%;left:55%">7</div>
+        <div class="clue-point inner-clue" data-clue="8" style="top:24%;left:62%">8</div>
+        <div class="clue-point inner-clue" data-clue="9" style="top:58%;left:78%">9</div>
+        <div class="clue-point inner-clue" data-clue="10" style="top:18%;left:66%">10</div>
+        <div class="clue-point inner-clue" data-clue="11" style="top:32%;left:68%">11</div>
+        <div class="clue-point inner-clue" data-clue="12" style="top:26%;left:47%">12</div>
+        <div class="clue-point inner-clue" data-clue="13" style="top:30%;left:80%">13</div>
+        <div class="clue-point inner-clue" data-clue="14" style="top:74%;left:30%">14</div>
+        <div class="clue-point inner-clue" data-clue="15" style="top:76%;left:40%">15</div>
+        <div class="clue-point inner-clue" data-clue="16" style="top:16%;left:38%">16</div>
+        <div class="clue-point inner-clue" data-clue="17" style="top:22%;left:31%">17</div>
+        <div class="clue-point inner-clue" data-clue="18" style="top:6%;left:45%">18</div>
+        <div class="clue-point inner-clue" data-clue="19" style="top:68%;left:33%">19</div>
+        <div class="clue-point inner-clue" data-clue="20" style="top:56%;left:64%">20</div>
+        <div class="clue-point inner-clue" data-clue="21" style="top:66%;left:68%">21</div>
+        <div class="clue-point inner-clue" data-clue="22" style="top:50%;left:50%">22</div>
+        <div class="clue-point inner-clue" data-clue="23" style="top:70%;left:88%">23</div>
+        <div class="clue-point inner-clue" data-clue="24" style="top:72%;left:47%">24</div>
+        <div class="clue-point inner-clue" data-clue="25" style="top:48%;left:60%">25</div>
+        <div class="clue-point inner-clue" data-clue="26" style="top:34%;left:48%">26</div>
+        <div class="clue-point inner-clue" data-clue="27" style="top:44%;left:30%">27</div>
+        <div class="clue-point inner-clue" data-clue="28" style="top:84%;left:66%">28</div>
+        <div class="clue-point inner-clue" data-clue="29" style="top:62%;left:55%">29</div>
+        <div class="clue-point inner-clue" data-clue="30" style="top:50%;left:14%">30</div>
+        <div class="clue-point locked inner-clue" data-clue="31" id="finalClue" style="top:58%;left:47%">31</div>
+        <div class="clue-point outer-clue" data-clue="32" style="top:18%;left:78%">32</div>
+        <div class="clue-point outer-clue" data-clue="33" style="top:10%;left:72%">33</div>
+        <div class="clue-point outer-clue" data-clue="34" style="top:13%;left:70%">34</div>
+        <div class="clue-point outer-clue" data-clue="35" style="top:16%;left:82%">35</div>
+        <div class="clue-point outer-clue" data-clue="36" style="top:72%;left:18%">36</div>
+        <div class="clue-point outer-clue" data-clue="37" style="top:75%;left:22%">37</div>
+        <div class="clue-point outer-clue" data-clue="38" style="top:82%;left:28%">38</div>
+        <div class="clue-point outer-clue" data-clue="39" style="top:42%;left:50%">39</div>
+        <div class="clue-point outer-clue" data-clue="40" style="top:22%;left:50%">40</div>
+        <div class="clue-point outer-clue" data-clue="41" style="top:32%;left:45%">41</div>
+        <div class="clue-point outer-clue" data-clue="42" style="top:52%;left:38%">42</div>
+        <div class="clue-point outer-clue" data-clue="43" style="top:28%;left:42%">43</div>
+        <div class="clue-point outer-clue" data-clue="44" style="top:48%;left:55%">44</div>
+        <div class="clue-point outer-clue" data-clue="45" style="top:58%;left:50%">45</div>
+        <div class="clue-point outer-clue" data-clue="46" style="top:50%;left:60%">46</div>
+        <div class="clue-point outer-clue" data-clue="47" style="top:20%;left:65%">47</div>
     </div>
 
       <div class="investigation-status" id="investigationStatus">
@@ -2724,53 +2728,53 @@ footer::before {
       </div>
 
       <div class="clue-legend" id="clueLegend">
-        <div class="clue-legend-item" data-clue="1"><div class="clue-num">УЛИКА №01</div><div class="clue-title">Жаба под ногами</div></div>
-        <div class="clue-legend-item" data-clue="2"><div class="clue-num">УЛИКА №02</div><div class="clue-title">Руины на заднем плане</div></div>
-        <div class="clue-legend-item" data-clue="3"><div class="clue-num">УЛИКА №03</div><div class="clue-title">Тёмное небо</div></div>
-        <div class="clue-legend-item" data-clue="4"><div class="clue-num">УЛИКА №04</div><div class="clue-title">Тревога Марии</div></div>
-        <div class="clue-legend-item" data-clue="5"><div class="clue-num">УЛИКА №05</div><div class="clue-title">Странные фигуры</div></div>
-        <div class="clue-legend-item" data-clue="6"><div class="clue-num">УЛИКА №06</div><div class="clue-title">Золотой сосуд</div></div>
-        <div class="clue-legend-item" data-clue="7"><div class="clue-num">УЛИКА №07</div><div class="clue-title">Тень на стене</div></div>
-        <div class="clue-legend-item" data-clue="8"><div class="clue-num">УЛИКА №08</div><div class="clue-title">Вавилонская башня</div></div>
-        <div class="clue-legend-item" data-clue="9"><div class="clue-num">УЛИКА №09</div><div class="clue-title">Волк грызёт человека</div></div>
-        <div class="clue-legend-item" data-clue="10"><div class="clue-num">УЛИКА №10</div><div class="clue-title">Современный город</div></div>
-        <div class="clue-legend-item" data-clue="11"><div class="clue-num">УЛИКА №11</div><div class="clue-title">Бордель</div></div>
-        <div class="clue-legend-item" data-clue="12"><div class="clue-num">УЛИКА №12</div><div class="clue-title">Пшеница и сова</div></div>
-        <div class="clue-legend-item" data-clue="13"><div class="clue-num">УЛИКА №13</div><div class="clue-title">Битва на заднем фоне</div></div>
-        <div class="clue-legend-item" data-clue="14"><div class="clue-num">УЛИКА №14</div><div class="clue-title">Дятел у поломанного дерева</div></div>
-        <div class="clue-legend-item" data-clue="15"><div class="clue-num">УЛИКА №15</div><div class="clue-title">Белая овца, осёл, обезьяна</div></div>
-        <div class="clue-legend-item" data-clue="16"><div class="clue-num">УЛИКА №16</div><div class="clue-title">Человек в шапке с ножом</div></div>
-        <div class="clue-legend-item" data-clue="17"><div class="clue-num">УЛИКА №17</div><div class="clue-title">Ветряная мельница</div></div>
-        <div class="clue-legend-item" data-clue="18"><div class="clue-num">УЛИКА №18</div><div class="clue-title">Вифлеемская звезда</div></div>
-        <div class="clue-legend-item" data-clue="19"><div class="clue-num">УЛИКА №19</div><div class="clue-title">Языческий идол с жабой</div></div>
-        <div class="clue-legend-item" data-clue="20"><div class="clue-num">УЛИКА №20</div><div class="clue-title">Чернокожий волхв (Валтасар)</div></div>
-        <div class="clue-legend-item" data-clue="21"><div class="clue-num">УЛИКА №21</div><div class="clue-title">Дар Валтасара</div></div>
-        <div class="clue-legend-item" data-clue="22"><div class="clue-num">УЛИКА №22</div><div class="clue-title">Обезьяны и чудища на одеждах</div></div>
-        <div class="clue-legend-item" data-clue="23"><div class="clue-num">УЛИКА №23</div><div class="clue-title">Медведь и волк на правой створке</div></div>
-        <div class="clue-legend-item" data-clue="24"><div class="clue-num">УЛИКА №24</div><div class="clue-title">Треснувший алтарь</div></div>
-        <div class="clue-legend-item" data-clue="25"><div class="clue-num">УЛИКА №25</div><div class="clue-title">Иуда и мучители в темноте</div></div>
-        <div class="clue-legend-item" data-clue="26"><div class="clue-num">УЛИКА №26</div><div class="clue-title">Алхимический Чёрный король</div></div>
-        <div class="clue-legend-item" data-clue="27"><div class="clue-num">УЛИКА №27</div><div class="clue-title">Антисемитская пропаганда</div></div>
-        <div class="clue-legend-item" data-clue="28"><div class="clue-num">УЛИКА №28</div><div class="clue-title">Корабль дураков</div></div>
-        <div class="clue-legend-item" data-clue="29"><div class="clue-num">УЛИКА №29</div><div class="clue-title">Символика цвета</div></div>
-        <div class="clue-legend-item" data-clue="30"><div class="clue-num">УЛИКА №30</div><div class="clue-title">Тайный автопортрет / заказчик</div></div>
-        <div class="clue-legend-item locked" data-clue="31" id="finalLegendItem"><div class="clue-num">УЛИКА №31 // ЗАБЛОКИРОВАНО</div><div class="clue-title">Волхв в красном плаще</div></div>
-        <div class="clue-legend-item" data-clue="32"><div class="clue-num">УЛИКА №32</div><div class="clue-title">Повешенный Иуда</div></div>
-        <div class="clue-legend-item" data-clue="33"><div class="clue-num">УЛИКА №33</div><div class="clue-title">Похищение души на копье</div></div>
-        <div class="clue-legend-item" data-clue="34"><div class="clue-num">УЛИКА №34</div><div class="clue-title">Дьявольский красный нимб</div></div>
-        <div class="clue-legend-item" data-clue="35"><div class="clue-num">УЛИКА №35</div><div class="clue-title">Бес прорывает границу рамки</div></div>
-        <div class="clue-legend-item" data-clue="36"><div class="clue-num">УЛИКА №36</div><div class="clue-title">Цветные донаторы в гризайли</div></div>
-        <div class="clue-legend-item" data-clue="37"><div class="clue-num">УЛИКА №37</div><div class="clue-title">Поздняя вставка (рентген)</div></div>
-        <div class="clue-legend-item" data-clue="38"><div class="clue-num">УЛИКА №38</div><div class="clue-title">Стертые гербы и детали</div></div>
-        <div class="clue-legend-item" data-clue="39"><div class="clue-num">УЛИКА №39</div><div class="clue-title">Арка-комикс Страстей</div></div>
-        <div class="clue-legend-item" data-clue="40"><div class="clue-num">УЛИКА №40</div><div class="clue-title">Подмена материи: камень → пейзаж</div></div>
-        <div class="clue-legend-item" data-clue="41"><div class="clue-num">УЛИКА №41</div><div class="clue-title">Двойной масштаб фигур</div></div>
-        <div class="clue-legend-item" data-clue="42"><div class="clue-num">УЛИКА №42</div><div class="clue-title">Усомнившийся причетник</div></div>
-        <div class="clue-legend-item" data-clue="43"><div class="clue-num">УЛИКА №43</div><div class="clue-title">Меланхоличные ангелы</div></div>
-        <div class="clue-legend-item" data-clue="44"><div class="clue-num">УЛИКА №44</div><div class="clue-title">Орудия Страстей (Arma Christi)</div></div>
-        <div class="clue-legend-item" data-clue="45"><div class="clue-num">УЛИКА №45</div><div class="clue-title">Расколотый саркофаг-престол</div></div>
-        <div class="clue-legend-item" data-clue="46"><div class="clue-num">УЛИКА №46</div><div class="clue-title">Монстранция с язвой</div></div>
-        <div class="clue-legend-item" data-clue="47"><div class="clue-num">УЛИКА №47</div><div class="clue-title">Повторяющиеся мотивы пейзажа</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="1"><div class="clue-num">УЛИКА №01</div><div class="clue-title">Жаба под ногами</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="2"><div class="clue-num">УЛИКА №02</div><div class="clue-title">Руины на заднем плане</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="3"><div class="clue-num">УЛИКА №03</div><div class="clue-title">Тёмное небо</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="4"><div class="clue-num">УЛИКА №04</div><div class="clue-title">Тревога Марии</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="5"><div class="clue-num">УЛИКА №05</div><div class="clue-title">Странные фигуры</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="6"><div class="clue-num">УЛИКА №06</div><div class="clue-title">Золотой сосуд</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="7"><div class="clue-num">УЛИКА №07</div><div class="clue-title">Тень на стене</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="8"><div class="clue-num">УЛИКА №08</div><div class="clue-title">Вавилонская башня</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="9"><div class="clue-num">УЛИКА №09</div><div class="clue-title">Волк грызёт человека</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="10"><div class="clue-num">УЛИКА №10</div><div class="clue-title">Современный город</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="11"><div class="clue-num">УЛИКА №11</div><div class="clue-title">Бордель</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="12"><div class="clue-num">УЛИКА №12</div><div class="clue-title">Пшеница и сова</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="13"><div class="clue-num">УЛИКА №13</div><div class="clue-title">Битва на заднем фоне</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="14"><div class="clue-num">УЛИКА №14</div><div class="clue-title">Дятел у поломанного дерева</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="15"><div class="clue-num">УЛИКА №15</div><div class="clue-title">Белая овца, осёл, обезьяна</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="16"><div class="clue-num">УЛИКА №16</div><div class="clue-title">Человек в шапке с ножом</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="17"><div class="clue-num">УЛИКА №17</div><div class="clue-title">Ветряная мельница</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="18"><div class="clue-num">УЛИКА №18</div><div class="clue-title">Вифлеемская звезда</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="19"><div class="clue-num">УЛИКА №19</div><div class="clue-title">Языческий идол с жабой</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="20"><div class="clue-num">УЛИКА №20</div><div class="clue-title">Чернокожий волхв (Валтасар)</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="21"><div class="clue-num">УЛИКА №21</div><div class="clue-title">Дар Валтасара</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="22"><div class="clue-num">УЛИКА №22</div><div class="clue-title">Обезьяны и чудища на одеждах</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="23"><div class="clue-num">УЛИКА №23</div><div class="clue-title">Медведь и волк на правой створке</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="24"><div class="clue-num">УЛИКА №24</div><div class="clue-title">Треснувший алтарь</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="25"><div class="clue-num">УЛИКА №25</div><div class="clue-title">Иуда и мучители в темноте</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="26"><div class="clue-num">УЛИКА №26</div><div class="clue-title">Алхимический Чёрный король</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="27"><div class="clue-num">УЛИКА №27</div><div class="clue-title">Антисемитская пропаганда</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="28"><div class="clue-num">УЛИКА №28</div><div class="clue-title">Корабль дураков</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="29"><div class="clue-num">УЛИКА №29</div><div class="clue-title">Символика цвета</div></div>
+        <div class="clue-legend-item inner-leg" data-clue="30"><div class="clue-num">УЛИКА №30</div><div class="clue-title">Тайный автопортрет / заказчик</div></div>
+        <div class="clue-legend-item locked inner-leg" data-clue="31" id="finalLegendItem"><div class="clue-num">УЛИКА №31 // ЗАБЛОКИРОВАНО</div><div class="clue-title">Волхв в красном плаще</div></div>
+        <div class="clue-legend-item outer-leg" data-clue="32"><div class="clue-num">УЛИКА №32</div><div class="clue-title">Повешенный Иуда</div></div>
+        <div class="clue-legend-item outer-leg" data-clue="33"><div class="clue-num">УЛИКА №33</div><div class="clue-title">Похищение души на копье</div></div>
+        <div class="clue-legend-item outer-leg" data-clue="34"><div class="clue-num">УЛИКА №34</div><div class="clue-title">Дьявольский красный нимб</div></div>
+        <div class="clue-legend-item outer-leg" data-clue="35"><div class="clue-num">УЛИКА №35</div><div class="clue-title">Бес прорывает границу рамки</div></div>
+        <div class="clue-legend-item outer-leg" data-clue="36"><div class="clue-num">УЛИКА №36</div><div class="clue-title">Цветные донаторы в гризайли</div></div>
+        <div class="clue-legend-item outer-leg" data-clue="37"><div class="clue-num">УЛИКА №37</div><div class="clue-title">Поздняя вставка (рентген)</div></div>
+        <div class="clue-legend-item outer-leg" data-clue="38"><div class="clue-num">УЛИКА №38</div><div class="clue-title">Стертые гербы и детали</div></div>
+        <div class="clue-legend-item outer-leg" data-clue="39"><div class="clue-num">УЛИКА №39</div><div class="clue-title">Арка-комикс Страстей</div></div>
+        <div class="clue-legend-item outer-leg" data-clue="40"><div class="clue-num">УЛИКА №40</div><div class="clue-title">Подмена материи: камень → пейзаж</div></div>
+        <div class="clue-legend-item outer-leg" data-clue="41"><div class="clue-num">УЛИКА №41</div><div class="clue-title">Двойной масштаб фигур</div></div>
+        <div class="clue-legend-item outer-leg" data-clue="42"><div class="clue-num">УЛИКА №42</div><div class="clue-title">Усомнившийся причетник</div></div>
+        <div class="clue-legend-item outer-leg" data-clue="43"><div class="clue-num">УЛИКА №43</div><div class="clue-title">Меланхоличные ангелы</div></div>
+        <div class="clue-legend-item outer-leg" data-clue="44"><div class="clue-num">УЛИКА №44</div><div class="clue-title">Орудия Страстей (Arma Christi)</div></div>
+        <div class="clue-legend-item outer-leg" data-clue="45"><div class="clue-num">УЛИКА №45</div><div class="clue-title">Расколотый саркофаг-престол</div></div>
+        <div class="clue-legend-item outer-leg" data-clue="46"><div class="clue-num">УЛИКА №46</div><div class="clue-title">Монстранция с язвой</div></div>
+        <div class="clue-legend-item outer-leg" data-clue="47"><div class="clue-num">УЛИКА №47</div><div class="clue-title">Повторяющиеся мотивы пейзажа</div></div>
     </div>
     </div>
   </div>
@@ -3807,14 +3811,37 @@ function triMissing(img){
     if(img.parentNode)img.parentNode.replaceChild(d,img);
 }
 function showTriptychSide(side){
-    var inOn=(side==='inner');
-    document.getElementById('sideInner').classList.toggle('on',inOn);
-    document.getElementById('sideOuter').classList.toggle('on',!inOn);
-    document.getElementById('xrayInner').classList.toggle('on',inOn);
-    document.getElementById('xrayOuter').classList.toggle('on',!inOn);
-    document.getElementById('btnInner').classList.toggle('active',inOn);
-    document.getElementById('btnOuter').classList.toggle('active',!inOn);
-    playClickSound();
+var inOn=(side==='inner');
+document.getElementById('sideInner').classList.toggle('on',inOn);
+document.getElementById('sideOuter').classList.toggle('on',!inOn);
+document.getElementById('xrayInner').classList.toggle('on',inOn);
+document.getElementById('xrayOuter').classList.toggle('on',!inOn);
+document.getElementById('btnInner').classList.toggle('active',inOn);
+document.getElementById('btnOuter').classList.toggle('active',!inOn);
+
+// Точки: чужие прячем жёстко, свои отдаём на откуп CSS (рентген)
+document.querySelectorAll('.clue-point').forEach(function(p){
+var id = parseInt(p.dataset.clue, 10);
+var belongs = inOn ? (id <= 31) : (id >= 32 && id <= 47);
+if (belongs) {
+p.style.removeProperty('opacity');
+p.style.removeProperty('pointer-events');
+} else {
+p.style.setProperty('opacity', '0', 'important');
+p.style.setProperty('pointer-events', 'none', 'important');
+}
+});
+
+// Легенда снизу
+var legend = document.getElementById('clueLegend');
+if (legend) {
+legend.querySelectorAll('.clue-legend-item').forEach(function(item){
+var id = parseInt(item.dataset.clue, 10);
+var belongs = inOn ? (id <= 31) : (id >= 32 && id <= 47);
+item.style.display = belongs ? '' : 'none';
+});
+}
+playClickSound();
 }
 document.getElementById('btnInner').addEventListener('click',function(){showTriptychSide('inner');});
 document.getElementById('btnOuter').addEventListener('click',function(){showTriptychSide('outer');});
@@ -4231,6 +4258,7 @@ updateActiveProtocol();
 setInterval(updateActiveProtocol, 1000);
 
 updateClueUI();
+showTriptychSide('inner');
 </script>
 </body>
 </html>
